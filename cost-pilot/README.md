@@ -1,8 +1,6 @@
-# LLM Cost Optimizer
+#Cost Pilot - LLM Cost Optimizer
 
-> **Working title:** TokenTuner (rename after checking domain and trademark availability).
-
-TokenTuner helps engineering teams estimate what their LLM workloads cost and identify defensible ways to reduce that spend. It is designed for founders, developers, and engineering leads who want a transparent estimate before changing production model routing.
+Cost Pilot helps engineering teams estimate what their LLM workloads cost and identify defensible ways to reduce that spend. It is designed for founders, developers, and engineering leads who want a transparent estimate before changing production model routing.
 
 **Live app:** [ADD DEPLOYED URL]  
 **Public report example:** [ADD PUBLIC REPORT URL]  

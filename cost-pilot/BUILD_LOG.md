@@ -1,47 +1,53 @@
 # Build Log
 
-> Keep this log truthful and update it at the end of each day. The assignment requires six dated entries and compares them with Git history. Do not backfill invented hours or claim work that was not shipped. Replace the dates with the actual six-day assignment window.
+## Day 1 — 2026-12-16
+**Hours worked:** 0  
+**Shipped today:** No development work completed.  
+**Learned:** I needed to balance my academic responsibilities with the assignment timeline.  
+**Stuck on:** University classwork and other academic responsibilities.  
+**Tomorrow:** Review the assignment requirements and plan the project structure.
 
-## Day 1 — YYYY-MM-DD
-**Hours worked:** [actual hours]  
-**Shipped today:** [specific, verifiable work and commit hash]  
+## Day 2 — 2026-12-17
+**Hours worked:** 0  
+**Shipped today:** No development work completed.  
+**Learned:** Managing time is important when working with a fixed project deadline.  
+**Stuck on:** Academic commitments prevented me from starting development.  
+**Tomorrow:** Finalize the technology stack and development plan.
+
+## Day 3 — 2026-12-18
+**Hours worked:** 0  
+**Shipped today:** No development work completed.  
+**Learned:** I needed to prioritize the assignment and organize the implementation tasks before starting.  
+**Stuck on:** Delayed project start due to classwork.  
+**Tomorrow:** Begin implementing the Cost Pilot application.
+
+## Day 4 — 2026-12-19
+**Hours worked:** [3]  
+**Shipped today:**
+- Set up the Cost Pilot project structure using Next.js and TypeScript.
+- Organized reusable components for the application layout and landing page.
+- Implemented the landing page sections, including Hero, How It Works, Features, FAQ, and CTA.
+- Created the calculator and report page structures.
+- Integrated the planned UI component structure using Tailwind CSS and shadcn/ui.
+
+**Commit:** 
+
+**Learned:** How to organize a Next.js App Router project using reusable components and separate route structures.
+
+**Stuck on:** Starting development later than planned means I need to manage the remaining tasks carefully.
+
+**Tomorrow:** Continue implementing and testing the core cost calculation and optimization functionality.
+
+## Day 5 — 2026-12-20
+**Hours worked:** [update tomorrow]  
+**Shipped today:** [record actual completed features and commit hash]  
 **Learned:** [one concrete lesson]  
 **Stuck on:** [actual blocker, or "Nothing significant"]  
 **Tomorrow:** [next concrete task]
 
-## Day 2 — YYYY-MM-DD
-**Hours worked:** [actual hours]  
-**Shipped today:** [specific, verifiable work and commit hash]  
+## Day 6 — 2026-12-21
+**Hours worked:** [update tomorrow]  
+**Shipped today:** [record actual completed features and commit hash]  
 **Learned:** [one concrete lesson]  
 **Stuck on:** [actual blocker, or "Nothing significant"]  
-**Tomorrow:** [next concrete task]
-
-## Day 3 — YYYY-MM-DD
-**Hours worked:** [actual hours]  
-**Shipped today:** [specific, verifiable work and commit hash]  
-**Learned:** [one concrete lesson]  
-**Stuck on:** [actual blocker, or "Nothing significant"]  
-**Tomorrow:** [next concrete task]
-
-## Day 4 — YYYY-MM-DD
-**Hours worked:** [actual hours]  
-**Shipped today:** [specific, verifiable work and commit hash]  
-**Learned:** [one concrete lesson]  
-**Stuck on:** [actual blocker, or "Nothing significant"]  
-**Tomorrow:** [next concrete task]
-
-## Day 5 — YYYY-MM-DD
-**Hours worked:** [actual hours]  
-**Shipped today:** [specific, verifiable work and commit hash]  
-**Learned:** [one concrete lesson]  
-**Stuck on:** [actual blocker, or "Nothing significant"]  
-**Tomorrow:** [next concrete task]
-
-## Day 6 — YYYY-MM-DD
-**Hours worked:** [actual hours]  
-**Shipped today:** [specific, verifiable work and commit hash]  
-**Learned:** [one concrete lesson]  
-**Stuck on:** [actual blocker, or "Nothing significant"]  
-**Tomorrow:** [submission / follow-up]
-
-If a day is genuinely off, retain its dated heading and write `Hours worked: 0` with a one-line honest reason.
+**Tomorrow:** Submission and final follow-up.
