@@ -1,6 +1,6 @@
 import cors from "cors";
 import express from "express";
-import helmet from "helmet";
+import { createRequire } from "node:module";
 import { env } from "./config/env.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
@@ -9,6 +9,9 @@ import { intakeRoute } from "./modules/intake/intake.route.js";
 import { leadRoute } from "./modules/leads/lead.route.js";
 import { pricingRoute } from "./modules/pricing/pricing.route.js";
 import { reportRoute } from "./modules/reports/report.route.js";
+
+const require = createRequire(import.meta.url);
+const helmet = require("helmet") as () => express.RequestHandler;
 
 export const app = express();
 
