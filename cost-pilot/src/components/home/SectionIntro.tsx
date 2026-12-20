@@ -12,7 +12,7 @@ export function SectionIntro({
   centered = false,
 }: SectionIntroProps) {
   return (
-    <div className={`${centered ? "mx-auto text-center" : ""} max-w-[610px]`}>
+    <div className={`${centered ? "mx-auto text-center" : ""} max-w-152.5`}>
       <p className="mb-3 text-[10px] font-bold tracking-[0.19em] text-[#789254] uppercase">
         {eyebrow}
       </p>

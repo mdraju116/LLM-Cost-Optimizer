@@ -18,7 +18,7 @@ const accentClasses = {
 export function Features() {
   return (
     <section id="optimisation" className="scroll-mt-20 overflow-hidden bg-[#f4f7f0] py-24 sm:py-28">
-      <div className="mx-auto grid max-w-[1180px] gap-14 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-20 lg:px-10">
+      <div className="mx-auto grid max-w-295 gap-14 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-20 lg:px-10">
         <div>
           <SectionIntro eyebrow="More than a model swap" title="Savings can come from how you use models, too." description="Cost Pilot helps you examine the levers that fit your workload, instead of assuming one cheaper model solves everything." />
           <div className="mt-8 flex items-start gap-3 rounded-xl border border-[#e1e9d9] bg-white/80 p-4">

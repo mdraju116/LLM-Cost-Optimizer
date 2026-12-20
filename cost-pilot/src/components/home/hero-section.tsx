@@ -21,8 +21,10 @@ export function HeroSection() {
             <Sparkles size={13} className="text-[#7b9e4a]" aria-hidden="true" />
             A clearer view of your LLM spend
           </div>
-          <h1 className="mmax-w-130 text-[clamp(2.8rem,5.5vw,4.7rem)] leading-[0.99] font-semibold tracking-[-0.075em] text-[#1b2920]">
-            Stop overpaying for every <span className="relative inline-block text-[#6c8c43]">LLM request<span className="absolute -bottom-1 left-1 h-1.75 w-[94%] -rotate-1 rounded-full bg-[#c7ed80]/75" /></span>.
+          <h1 className="max-w-130 text-[clamp(2.8rem,5.5vw,4.7rem)] leading-[0.99] tracking-[-0.075em] text-[#1b2920]">
+            <span className="block text-[0.72em] leading-[1.04] font-medium tracking-[-0.055em]">Stop Overpaying</span>
+            <span className="mt-1 block text-[0.46em] leading-tight font-medium tracking-tight text-[#6a776e]">for every</span>
+            <span className="block whitespace-nowrap text-[1em] leading-[0.98] font-semibold tracking-[-0.075em] text-[#6c8c43]">LLM Request</span>
           </h1>
           <p className="mt-7 max-w-117.5 text-[15px] leading-7 text-[#6a776e] sm:text-[16px]">
             Map your workloads, compare model costs, and uncover realistic savings from smarter routing, caching, and batch pricing.

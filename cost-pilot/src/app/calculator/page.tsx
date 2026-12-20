@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { CalculatorForm } from "@/components/calculator/CalculatorForm";
 
@@ -18,9 +18,9 @@ export default function CalculatorPage() {
           <span className="h-px w-6 bg-[#dce4d8]" />
           <span className="rounded-full bg-white px-3 py-1.5">3. Estimate</span>
         </div>
-        <div className="mb-8 max-w-162.5">
+        <div className="mb-8 max-w-none">
           <p className="mb-3 text-[10px] font-bold tracking-[0.18em] text-[#789254] uppercase">Cost calculator</p>
-          <h1 className="text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.07em] text-[#1b2920]">Let’s map your LLM workload.</h1>
+          <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.02] font-semibold tracking-[-0.07em] text-[#1b2920] sm:whitespace-nowrap">Let&apos;s map your <span className="text-[#6c8c43]">LLM workload</span>.</h1>
           <p className="mt-4 text-[13px] leading-7 text-[#758178]">Add a few usage details and compare an illustrative monthly estimate. You can enter details manually or try the plain-English review flow.</p>
         </div>
         <CalculatorForm />
@@ -28,3 +28,4 @@ export default function CalculatorPage() {
     </main>
   );
 }
+

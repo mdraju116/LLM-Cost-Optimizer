@@ -95,7 +95,7 @@ export function CalculatorForm() {
           </div>
           <div className="flex items-center gap-2">
             <button type="button" disabled={busy !== null} onClick={resetCalculator} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#dfe6dc] bg-white px-3.5 text-[11px] font-semibold text-[#6b786e] transition hover:bg-[#f6f8f4] hover:text-[#344138] disabled:opacity-50"><RotateCcw size={12} /> Reset</button>
-            <Button type="button" variant="outline" aria-expanded={showDescription} aria-controls="ai-workload-planner" onClick={() => { setShowDescription((value) => !value); setError(""); setNotice(""); }} className="h-10 rounded-full border-[#dfe6dc] px-4 text-[11px]">
+            <Button type="button" aria-expanded={showDescription} aria-controls="ai-workload-planner" onClick={() => { setShowDescription((value) => !value); setError(""); setNotice(""); }} className="h-10 rounded-full border border-transparent bg-[#2563eb] px-4 text-[11px] text-white shadow-sm hover:bg-[#1d4ed8] focus-visible:ring-2 focus-visible:ring-[#2563eb]/30">
               <Sparkles size={13} /> {showDescription ? "Close AI planner" : "Plan with Cost Pilot AI"}
             </Button>
           </div>
@@ -133,14 +133,14 @@ export function CalculatorForm() {
               </div>
             </section>;
           })}
-          <button type="button" onClick={() => setWorkloads((current) => [...current, emptyWorkload()])} className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe6dc] bg-white px-4 py-2.5 text-[11px] font-semibold text-[#53674a] hover:bg-[#f6f9f2]"><Plus size={13} /> Add another workload</button>
+          <button type="button" onClick={() => setWorkloads((current) => [...current, emptyWorkload()])} className="inline-flex items-center gap-1.5 rounded-full border border-[#2563eb] bg-white px-4 py-2.5 text-[11px] font-semibold text-[#2563eb] transition hover:border-[#1d4ed8] hover:bg-[#eff6ff] hover:text-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]"><Plus size={13} /> Add another workload</button>
         </div>
       </div>
 
       {notice && <p role="status" className="rounded-xl border border-[#dfe9d5] bg-[#f0f7e9] px-4 py-3 text-[12px] text-[#587340]">{notice}</p>}
       {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[12px] text-red-700">{error}</p>}
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <p className="max-w-[430px] text-[10px] leading-5 text-[#87938a]">Estimates use the dated provider catalog and state their assumptions in the report.</p>
+        <p className="max-w-107.5 text-[10px] leading-5 text-[#87938a]">Estimates use the dated provider catalog and state their assumptions in the report.</p>
         <Button type="submit" size="lg" disabled={busy !== null || loadingModels || models.length === 0} className="h-12 rounded-full bg-[#1d2b22] px-6 text-[12px] text-white hover:bg-[#314337]">
           {busy === "report" ? <LoaderCircle size={15} className="animate-spin" /> : <ArrowRight size={15} />} {busy === "report" ? "Saving report…" : "Calculate and save report"}
         </Button>
