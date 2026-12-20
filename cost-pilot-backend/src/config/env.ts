@@ -7,7 +7,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().url().default("postgresql://postgres:postgres@localhost:5432/cost_pilot?schema=public"),
   FRONTEND_ORIGIN: z.string().url().default("http://localhost:3000"),
   GEMINI_API_KEY: z.string().optional().default(""),
-  GEMINI_MODEL: z.enum(["gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-4-carbon"]).default("gemini-3.8-flash"),
+  GEMINI_MODEL: z.enum(["gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-4-carbon"]).default("gemini-3.1-flash-lite"),
   GEMINI_DAILY_BUDGET_USD: z.coerce.number().positive().max(5).default(5),
   GEMINI_MAX_CALL_RESERVE_USD: z.coerce.number().positive().default(0.1),
   MAX_INTAKE_CHARS: z.coerce.number().int().min(100).max(10000).default(4000),

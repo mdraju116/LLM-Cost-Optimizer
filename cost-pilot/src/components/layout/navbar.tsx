@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/home/BrandMark";
 
 const links = [
-  { href: "/calculator", label: "Calculator", route: "/calculator" },
+  { href: "/calculator", label: "Analyze Cost", route: "/calculator" },
   { href: "/report/demo", label: "Sample report", route: "/report/demo" },
   { href: "/#how-it-works", label: "How it works", route: "#how-it-works" },
   { href: "/#optimisation", label: "Optimisation", route: "#optimisation" },

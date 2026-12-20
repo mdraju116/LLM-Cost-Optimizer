@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, LoaderCircle, Plus, Sparkles, Trash2 } from "lucide-react";
+import { ArrowRight, LoaderCircle, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiRequest, type PriceModel, type Provider, type QualityRequirement, type TaskType, type Workload } from "@/lib/api";
 
@@ -21,6 +21,7 @@ export function CalculatorForm() {
   const [loadingModels, setLoadingModels] = useState(true);
   const [busy, setBusy] = useState<"intake" | "report" | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     apiRequest<{ models: PriceModel[] }>("/pricing")
@@ -40,16 +41,27 @@ export function CalculatorForm() {
     setWorkloads((current) => current.map((workload, item) => item === index ? { ...workload, ...changes } : workload));
   }
 
+  function resetCalculator() {
+    setWorkloads([emptyWorkload()]);
+    setDescription("");
+    setShowDescription(false);
+    setError("");
+    setNotice("");
+  }
+
   async function extractDescription() {
     setError("");
+    setNotice("");
     setBusy("intake");
     try {
       const result = await apiRequest<{ workloads: Workload[]; inferredFields: Array<{ workloadIndex: number; field: string }> }>("/intake", {
         method: "POST", body: JSON.stringify({ description }),
       });
       if (!result.workloads.length) throw new Error("The AI couldn’t identify a workload. Add the details manually.");
-      setWorkloads(result.workloads);
-      setError("");
+      if (workloads.length + result.workloads.length > 50) throw new Error("You can include up to 50 workloads in one report. Remove a workload before adding these results.");
+      setWorkloads((current) => [...current, ...result.workloads]);
+      const count = result.workloads.length;
+      setNotice(`Added ${count} AI ${count === 1 ? "workload" : "workloads"}. Your existing workloads were kept.`);
       setShowDescription(false);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Workload extraction failed. Please enter the details manually.");
@@ -81,18 +93,21 @@ export function CalculatorForm() {
             <h2 className="text-[16px] font-semibold tracking-[-0.03em] text-[#25342a]">Your workloads</h2>
             <p className="mt-1 text-[12px] text-[#829087]">Live provider pricing and calculations. Add each workload you want to compare.</p>
           </div>
-          <Button type="button" variant="outline" onClick={() => { setShowDescription((value) => !value); setError(""); }} className="h-10 rounded-full border-[#dfe6dc] px-4 text-[11px]">
-            <Sparkles size={13} /> Describe workloads
-          </Button>
+          <div className="flex items-center gap-2">
+            <button type="button" disabled={busy !== null} onClick={resetCalculator} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#dfe6dc] bg-white px-3.5 text-[11px] font-semibold text-[#6b786e] transition hover:bg-[#f6f8f4] hover:text-[#344138] disabled:opacity-50"><RotateCcw size={12} /> Reset</button>
+            <Button type="button" variant="outline" aria-expanded={showDescription} aria-controls="ai-workload-planner" onClick={() => { setShowDescription((value) => !value); setError(""); setNotice(""); }} className="h-10 rounded-full border-[#dfe6dc] px-4 text-[11px]">
+              <Sparkles size={13} /> {showDescription ? "Close AI planner" : "Plan with Cost Pilot AI"}
+            </Button>
+          </div>
         </div>
 
-        {showDescription && <div className="mt-6 rounded-xl border border-[#e5eae2] bg-[#fbfcfa] p-4">
+        {showDescription && <div id="ai-workload-planner" className="mt-6 rounded-xl border border-[#e5eae2] bg-[#fbfcfa] p-4">
           <label htmlFor="workload-description" className="text-[12px] font-semibold text-[#344138]">Describe your LLM usage</label>
           <textarea id="workload-description" required minLength={10} maxLength={4000} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="We process 120,000 support requests a month, with about 850 input tokens and 230 output tokens per request..." rows={4} className="mt-2 w-full resize-y rounded-xl border border-[#dfe6dc] bg-white p-3.5 text-[12px] leading-6 text-[#26352b] outline-none focus:border-[#8cab65] focus:ring-3 focus:ring-[#8cab65]/15" />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[10px] text-[#8a968d]">Gemini extracts one or more editable workloads.</p>
+            <p className="text-[10px] text-[#8a968d]">AI results are added below your existing workloads.</p>
             <Button type="button" size="sm" disabled={busy !== null || !description.trim()} onClick={() => void extractDescription()} className="rounded-full bg-[#e9f3dc] px-4 text-[11px] text-[#4d6c31] hover:bg-[#dcecc9]">
-              {busy === "intake" ? <LoaderCircle size={13} className="animate-spin" /> : <Sparkles size={13} />} Extract with AI
+              {busy === "intake" ? <LoaderCircle size={13} className="animate-spin" /> : <Sparkles size={13} />} Add workloads with AI
             </Button>
           </div>
         </div>}
@@ -122,6 +137,7 @@ export function CalculatorForm() {
         </div>
       </div>
 
+      {notice && <p role="status" className="rounded-xl border border-[#dfe9d5] bg-[#f0f7e9] px-4 py-3 text-[12px] text-[#587340]">{notice}</p>}
       {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[12px] text-red-700">{error}</p>}
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p className="max-w-[430px] text-[10px] leading-5 text-[#87938a]">Estimates use the dated provider catalog and state their assumptions in the report.</p>

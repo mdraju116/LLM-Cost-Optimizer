@@ -24,7 +24,7 @@ export function ReportView({ reportId, calculation, createdAt }: { reportId: str
     setSending(true); setEmailError(""); setEmailStatus("");
     try {
       const result = await apiRequest<{ emailSent: boolean; emailError?: "EMAIL_NOT_CONFIGURED" | "EMAIL_SEND_FAILED" }>("/leads", { method: "POST", body: JSON.stringify({ email, reportPublicId: reportId }) });
-      setEmailStatus(result.emailSent ? "Your report PDF and share link were sent to your email." : result.emailError === "EMAIL_NOT_CONFIGURED" ? "Your report was saved, but Gmail SMTP is not fully configured. Check the backend email settings." : "Your report was saved, but Gmail could not deliver the email. Check the backend SMTP settings and try again.");
+      setEmailStatus(result.emailSent ? "Your report PDF and share link were sent to your email. Don’t forget to check your spam folder." : result.emailError === "EMAIL_NOT_CONFIGURED" ? "Your report was saved, but Gmail SMTP is not fully configured. Check the backend email settings." : "Your report was saved, but Gmail could not deliver the email. Check the backend SMTP settings and try again.");
     } catch (reason) {
       setEmailError(reason instanceof Error ? reason.message : "Could not save your email.");
     } finally { setSending(false); }
