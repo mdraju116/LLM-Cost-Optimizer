@@ -29,3 +29,5 @@ app.use("/api/v1/leads", leadRoute);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
+
+export default app;
