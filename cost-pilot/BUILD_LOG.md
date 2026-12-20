@@ -22,7 +22,7 @@
 **Tomorrow:** Begin implementing the Cost Pilot application.
 
 ## Day 4 — 2026-12-19
-**Hours worked:** 3  
+**Hours worked:** 4  
 **Shipped today:**
 - Set up the Cost Pilot project structure using Next.js and TypeScript.
 - Organized reusable components for the application layout and landing page.
@@ -39,7 +39,7 @@
 **Tomorrow:** Continue implementing and testing the core cost calculation and optimization functionality.
 
 ## Day 5 — 2026-12-20                                       
-**Hours worked:** [update tomorrow]  
+**Hours worked:** 7  
 **Shipped today:** [record actual completed features and commit hash]  
 **Learned:** [one concrete lesson]  
 **Stuck on:** [actual blocker, or "Nothing significant"]  

@@ -7,7 +7,7 @@ TypeScript/Express API for the Cost Pilot LLM cost optimizer. The backend expose
 - Node.js 20.19+ and npm
 - PostgreSQL (Neon is recommended)
 - Gemini API key for plain-English intake (optional; manual input still works)
-- Resend API key and verified sender to email report links (optional)
+- Gmail SMTP credentials (optional; use a Google app password for `EMAIL_PASSWORD`)
 
 ## Local setup
 
@@ -29,7 +29,7 @@ Prefix: /api/v1
 - POST /calculate — body { "workloads": [...], "committedCapacityDiscountPercent": 20 }; returns per-line alternatives, baseline and optimized totals, and sequential lever savings.
 - POST /reports — accepts the same validated workload object as /calculate, recomputes results on the server, stores a safe report snapshot, and returns its UUID public ID.
 - GET /reports/:id — returns the public report snapshot only. Lead fields are stored separately and never included.
-- POST /leads — body { "email": "...", "reportPublicId": "...", "companyName": "...", "role": "...", "monthlySpendBand": "..." }; stores the lead. When RESEND_API_KEY and EMAIL_FROM are configured, sends the report link.
+- POST /leads — body { "email": "...", "reportPublicId": "...", "companyName": "...", "role": "...", "monthlySpendBand": "..." }; stores the lead and emails a downloadable PDF plus report link through Gmail SMTP when EMAIL_USER and EMAIL_PASSWORD are configured. EMAIL_FROM defaults to EMAIL_USER.
 
 Success responses use { "data": ... }; errors use { "error": { "code", "message", "details?" } }. Intake and lead routes have in-process IP rate limits; use a shared store before running multiple API instances.
 
