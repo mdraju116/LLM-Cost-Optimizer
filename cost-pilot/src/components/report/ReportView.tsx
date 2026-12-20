@@ -16,7 +16,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BrandMark } from "@/components/home/BrandMark";
 import {
   formatUsd,
   isDemoReport,
@@ -65,10 +64,9 @@ export function ReportView({
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f9f5] text-[#1b2920]">
+    <main className="flex-1 bg-[#f7f9f5] text-[#1b2920]">
       <header className="border-b border-[#e7ece4] bg-white">
-        <div className="mx-auto flex h-[72px] max-w-[1100px] items-center justify-between px-5 sm:px-8">
-          <BrandMark />
+        <div className="mx-auto flex h-[72px] max-w-[1100px] items-center justify-end px-5 sm:px-8">
           <Link href="/calculator" className="inline-flex items-center gap-2 text-[12px] font-medium text-[#6b786e] transition hover:text-[#25342a]"><ArrowLeft size={14} /> Edit workload</Link>
         </div>
       </header>

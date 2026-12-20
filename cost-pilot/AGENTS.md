@@ -36,3 +36,11 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Frontend conventions
+
+- Keep routes in `src/app`: the landing page is `page.tsx`, calculator is `calculator/page.tsx`, and reports use `report/[id]/page.tsx`.
+- Keep the shared navbar and footer in `src/app/layout.tsx` so they appear on every route. Route pages should not render duplicate copies.
+- Organize reusable UI in `src/components`: shared shell components in `layout/`, landing page sections in `home/`, and shadcn components in `ui/`.
+- Put shared utilities in `src/lib`, reusable hooks in `src/hooks`, and shared TypeScript types in `src/types`.
+- When a shadcn component is needed, install it with `npx shadcn@latest add <component>`.

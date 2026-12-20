@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  publicId  String   @unique
+  data      Json
+  createdAt DateTime @default(now())
+  leads     Lead[]
+}
+
+model Lead {
+  id               String   @id @default(cuid())
+  email            String
+  companyName      String?
+  role             String?
+  monthlySpendBand String?
+  reportPublicId   String?
+  report           Report?  @relation(fields: [reportPublicId], references: [publicId], onDelete: SetNull)
+  createdAt        DateTime @default(now())
+
+  @@index([email])
+  @@index([reportPublicId])
+}
+
+model DailyLlmBudget {
+  day               String   @id
+  remainingMicroUsd Int
+  spentUsd          Float    @default(0)
+  updatedAt         DateTime @updatedAt
+}

@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { CalculatorForm } from "@/components/calculator/CalculatorForm";
-import { BrandMark } from "@/components/home/BrandMark";
 
 export default function CalculatorPage() {
   return (
-    <main className="min-h-screen bg-[#f7f9f5] text-[#1b2920]">
+    <main className="flex-1 bg-[#f7f9f5] text-[#1b2920]">
       <header className="border-b border-[#e7ece4] bg-white">
-        <div className="mx-auto flex h-[72px] max-w-[1100px] items-center justify-between px-5 sm:px-8">
-          <BrandMark />
+        <div className="mx-auto flex h-[72px] max-w-[1100px] items-center justify-end px-5 sm:px-8">
           <Link href="/" className="inline-flex items-center gap-2 text-[12px] font-medium text-[#6b786e] hover:text-[#25342a]"><ArrowLeft size={14} /> Back to home</Link>
         </div>
       </header>

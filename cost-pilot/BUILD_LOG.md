@@ -22,7 +22,7 @@
 **Tomorrow:** Begin implementing the Cost Pilot application.
 
 ## Day 4 — 2026-12-19
-**Hours worked:** [3]  
+**Hours worked:** 3  
 **Shipped today:**
 - Set up the Cost Pilot project structure using Next.js and TypeScript.
 - Organized reusable components for the application layout and landing page.
@@ -30,7 +30,7 @@
 - Created the calculator and report page structures.
 - Integrated the planned UI component structure using Tailwind CSS and shadcn/ui.
 
-**Commit:** 
+**Commit:** build Cost Pilot landing page and app structure
 
 **Learned:** How to organize a Next.js App Router project using reusable components and separate route structures.
 
@@ -38,7 +38,7 @@
 
 **Tomorrow:** Continue implementing and testing the core cost calculation and optimization functionality.
 
-## Day 5 — 2026-12-20
+## Day 5 — 2026-12-20                                       
 **Hours worked:** [update tomorrow]  
 **Shipped today:** [record actual completed features and commit hash]  
 **Learned:** [one concrete lesson]  
