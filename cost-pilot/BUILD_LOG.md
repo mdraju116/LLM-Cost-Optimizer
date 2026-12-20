@@ -65,5 +65,6 @@
 - Documented that DeepSeek and Groq currently have only two public priced API model families in the selected catalogues; no third-tier model or price was invented.
 - Ran backend tests (13 passed), backend typecheck and build, and frontend lint, TypeScript check, and production build.
 - Confirmed live HTTP 200 responses from the deployed frontend, backend root, `/health`, and `/api/v1`.
+- After pushing commit `243f6cc`, confirmed the deployed pricing catalogue serves `mistral-small-2603`; a non-persistent live calculation using that model returned HTTP 200.
 
-**Still to do:** Redeploy the local Mistral model ID correction and verify the deployed pricing response. Complete the three real customer conversations and final browser/email checks before submission.
+**Still to do:** Complete the three real customer conversations and final browser/email checks before submission.
