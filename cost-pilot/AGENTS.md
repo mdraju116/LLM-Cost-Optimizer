@@ -44,3 +44,20 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Organize reusable UI in `src/components`: shared shell components in `layout/`, landing page sections in `home/`, and shadcn components in `ui/`.
 - Put shared utilities in `src/lib`, reusable hooks in `src/hooks`, and shared TypeScript types in `src/types`.
 - When a shadcn component is needed, install it with `npx shadcn@latest add <component>`.
+
+## Cost Pilot integration
+
+- This directory is the Next.js frontend. The Express API is maintained in the sibling `cost-pilot-backend` project and deployed separately.
+- Route all browser API calls through `src/lib/api.ts`. Keep the API base URL configurable through `NEXT_PUBLIC_API_BASE_URL`; local development defaults to `http://localhost:4000/api/v1`. The deployed frontend uses `https://cost-pilot-backend.vercel.app/api/v1`.
+- The API returns successful payloads in a `{ data: ... }` envelope. Use the shared `apiRequest` helper so response parsing and user-facing network errors stay consistent.
+- Live calculator flows use backend pricing (`GET /pricing`), AI workload extraction (`POST /intake`), and report creation (`POST /reports`). A saved report is loaded by its ID through `GET /reports/:id`; lead delivery uses `POST /leads`.
+- Keep the sample report visibly identified as illustrative. Do not present demo values as live provider prices or production recommendations.
+- AI intake results must be appended to the existing workload list and remain editable. Preserve existing workloads, the Reset action, and the workload count limit when changing the planner.
+- Public report pages should display saved calculation data without exposing the recipient's private lead or email information.
+- Keep active navigation state based on the current route, and preserve keyboard access, labels, focus states, and responsive layouts when changing controls.
+
+## Verification
+
+- Available package scripts are `npm run dev`, `npm run build`, `npm run start`, and `npm run lint`.
+- There is no frontend test script. For type checking, run `npx tsc --noEmit` from this project root.
+- For changes that affect routes, rendering, API integration, or production behavior, run `npm run lint`, `npx tsc --noEmit`, and `npm run build` when the environment permits.

@@ -1,27 +1,27 @@
-# Build Log
+﻿# Build Log
 
-## Day 1 — 2026-12-16
+## Day 1  -  2026-12-16
 **Hours worked:** 0  
 **Shipped today:** No development work completed.  
 **Learned:** I needed to balance my academic responsibilities with the assignment timeline.  
 **Stuck on:** University classwork and other academic responsibilities.  
 **Tomorrow:** Review the assignment requirements and plan the project structure.
 
-## Day 2 — 2026-12-17
+## Day 2  -  2026-12-17
 **Hours worked:** 0  
 **Shipped today:** No development work completed.  
 **Learned:** Managing time is important when working with a fixed project deadline.  
 **Stuck on:** Academic commitments prevented me from starting development.  
 **Tomorrow:** Finalize the technology stack and development plan.
 
-## Day 3 — 2026-12-18
+## Day 3  -  2026-12-18
 **Hours worked:** 0  
 **Shipped today:** No development work completed.  
 **Learned:** I needed to prioritize the assignment and organize the implementation tasks before starting.  
 **Stuck on:** Delayed project start due to classwork.  
 **Tomorrow:** Begin implementing the Cost Pilot application.
 
-## Day 4 — 2026-12-19
+## Day 4  -  2026-12-19
 **Hours worked:** 4  
 **Shipped today:**
 - Set up the Cost Pilot project structure using Next.js and TypeScript.
@@ -38,16 +38,32 @@
 
 **Tomorrow:** Continue implementing and testing the core cost calculation and optimization functionality.
 
-## Day 5 — 2026-12-20                                       
-**Hours worked:** 7  
-**Shipped today:** [record actual completed features and commit hash]  
-**Learned:** [one concrete lesson]  
-**Stuck on:** [actual blocker, or "Nothing significant"]  
-**Tomorrow:** [next concrete task]
+## Day 5 - 2026-12-20
+**Hours worked:** Not tracked
 
-## Day 6 — 2026-12-21
-**Hours worked:** [update tomorrow]  
-**Shipped today:** [record actual completed features and commit hash]  
-**Learned:** [one concrete lesson]  
-**Stuck on:** [actual blocker, or "Nothing significant"]  
-**Tomorrow:** Submission and final follow-up.
+**Shipped today:**
+- Connected the Next.js frontend to the Express API for pricing, Gemini intake, report creation, report loading, and lead capture.
+- Added multi-workload editing. AI-extracted workloads append to existing entries, with reset and planner controls.
+- Connected report and lead persistence to Neon PostgreSQL through Prisma.
+- Added Gmail SMTP report delivery with a downloadable PDF attachment and share link.
+- Simplified the Gemini response schema after provider schema-state errors; verified a real intake request returned HTTP 200 with extracted request and token counts.
+- Added a Vercel-compatible default Express export plus root status and API route-index responses.
+- Updated frontend and backend README files with deployed URLs, configuration, endpoints, and deployment steps.
+- Verified frontend lint, TypeScript, and production build; verified backend build and 13 tests.
+
+**Learned:** Gemini structured-output schemas need to stay compact; the backend validates the full response shape after generation.
+
+**Deployment status:** The backend was redeployed. The owner later confirmed the root status and `/api/v1` index responses in production.
+
+## Pre-submission review — 2026-12-20
+
+**Hours worked:** Not tracked
+
+**Shipped today:**
+- Reconciled the Gemini prompt documentation with the implemented response schema, enum values, defaults, and Zod validation.
+- Rechecked provider pricing sources and corrected the Mistral Small 4 API model ID in the local catalogue to `mistral-small-2603`.
+- Documented that DeepSeek and Groq currently have only two public priced API model families in the selected catalogues; no third-tier model or price was invented.
+- Ran backend tests (13 passed), backend typecheck and build, and frontend lint, TypeScript check, and production build.
+- Confirmed live HTTP 200 responses from the deployed frontend, backend root, `/health`, and `/api/v1`.
+
+**Still to do:** Redeploy the local Mistral model ID correction and verify the deployed pricing response. Complete the three real customer conversations and final browser/email checks before submission.

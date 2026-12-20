@@ -4,7 +4,7 @@
 
 These tiers are **initial routing hypotheses**, not claims that models are interchangeable. A model's quality depends on task, prompt, context length, language, tool use, latency constraints, and evaluation set. Before production routing, run representative prompts and measure task success, structured-output validity, latency, and human review outcomes.
 
-The assignment requires flagship, mid-tier, and smallest options across OpenAI, Anthropic, Google, Mistral, DeepSeek, and at least one hosted open-weight provider. Confirm every exact model ID is active and priced on the day of submission.
+The assignment calls for a provider comparison that includes flagship, mid-tier, and economy choices, including hosted open-weight models. The current official catalogues do not provide three currently priced API model families for every provider. The app includes every verified priced family available in the selected catalogues; it does not invent prices or duplicate a model to fill a tier.
 
 ## Provisional catalogue
 
@@ -12,12 +12,12 @@ The assignment requires flagship, mid-tier, and smallest options across OpenAI, 
 |---|---|---|---|
 | OpenAI | GPT-6.3 Astra | GPT-6.2 Sol | GPT-6 Luna |
 | Anthropic | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
-| Google | Gemini 3.1 Pro Preview | Gemini 3.8 Flash | Gemini 3.5 Flash-Lite |
+| Google | Gemini 4 Carbon | Gemini 3.8 Flash | Gemini 3.1 Flash-Lite |
 | Mistral | Mistral Large 4 | Mistral Small 4 | Ministral 3 3B |
-| DeepSeek | DeepSeek V4 Pro | DeepSeek V4.1 Flash | DeepSeek V4.1 Flash (same currently priced API family; do not invent a third tier) |
-| Groq-hosted open-weight | GPT-OSS 120B | GPT-OSS 20B | [Add a currently priced smaller production model only after verifying official availability] |
+| DeepSeek | DeepSeek V4 Pro | — | DeepSeek V4.1 Flash |
+| Groq-hosted open-weight | — | GPT-OSS 120B | GPT-OSS 20B |
 
-**Important correction before implementation:** A provider may not offer three distinct, currently priced tiers in the same API catalogue. Do not duplicate one model under three labels to satisfy the table. If a distinct small model cannot be verified, document the gap and choose another hosted open-weight provider/model with official prices.
+**Coverage limitation:** DeepSeek currently lists two priced API model families. Groq currently lists two priced production open-weight models; other production entries shown as contact-sales have no public token price. These providers therefore do not have three distinct price-backed tiers in this app. Keep these gaps visible in the submitted comparison and do not fabricate rates. Mistral Large 4 is also an open-weight model hosted by Mistral; Groq is the separately hosted open-weight provider represented in this catalogue.
 
 ## Task-specific tier policy
 

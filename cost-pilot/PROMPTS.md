@@ -1,99 +1,70 @@
 # LLM Prompts
 
-## Scope
+## Scope and safety boundary
 
-The LLM is used only to convert a visitor's plain-English workload description into draft structured workload lines. It must not calculate costs, choose cheaper models, assign quality tiers, or invent provider prices. The user reviews and edits all extracted values before the deterministic engine runs.
+Gemini turns a plain-English description into draft workload rows. It does not calculate cost or savings. The deterministic backend calculator uses the verified pricing catalogue. The frontend keeps extracted rows editable before report creation.
 
-## System prompt
+The provider response schema is intentionally compact. The backend parses the returned JSON and validates it with `intakeResultSchema` and the shared Zod workload schema before returning any rows to the frontend.
 
-```text
-You are a workload-intake parser for an LLM cost estimation tool.
+## Current prompt contract
 
-Your only task is to extract workload facts explicitly stated by the user and return
-one JSON object matching the supplied schema.
+The system instruction in `../cost-pilot-backend/src/modules/intake/intake.service.ts` asks Gemini to:
 
-Rules:
-1. Do not calculate costs, savings, or token prices.
-2. Do not recommend or rank models.
-3. Do not invent missing values. Use null when a value cannot be reasonably inferred.
-4. For every value inferred from context rather than stated directly, add its field
-   path to inferredFields and explain the inference briefly in inferenceNotes.
-5. Distinguish requests per month from users, sessions, tickets, or messages.
-6. Do not assume one chat equals one API request unless the user says so.
-7. Preserve the user's model/provider wording. If the exact model is unclear, use
-   null for modelId and retain the original wording in modelDescription.
-8. Map taskType only to: chat, classification_extraction, summarisation,
-   code_generation, rag_qa, agentic_multi_step.
-9. Map qualityRequirement only to: must_stay_frontier, good_enough_is_fine,
-   cheapest_that_works. If absent, use null.
-10. Percentages must be numbers from 0 to 100.
-11. Return JSON only. No Markdown fences, prose, or extra keys.
-12. If the description contains multiple workloads, create a separate line for each.
-```
+- Return workload data matching the provided JSON schema and only use the six priced providers, supported task types, and supported quality requirements.
+- Use a provider/model pair from the live catalogue in code.
+- Mark every guessed or defaulted field in `inferredFields` by workload index and field name.
+- Use these defaults for missing values: 10,000 monthly requests, 1,000 input tokens/request, 300 output tokens/request, `chat`, `good_enough`, and zero cacheable/batch shares.
+- For an unknown current model, use the configured Gemini model and mark the provider and model fields as inferred.
+- Never calculate costs, savings, or recommendations.
 
-## User prompt template
+### Allowed enum values
 
 ```text
-Extract the workloads from the following description. Return JSON matching the
-schema. Do not guess silently; use null and mark inferred fields.
-
-User description:
-{{WORKLOAD_DESCRIPTION}}
-
-Allowed provider identifiers:
-openai, anthropic, google, mistral, deepseek, groq, together, other
-
-Allowed task types:
-chat, classification_extraction, summarisation, code_generation, rag_qa,
-agentic_multi_step
-
-Allowed quality requirements:
-must_stay_frontier, good_enough_is_fine, cheapest_that_works
+Providers: openai, anthropic, google, mistral, deepseek, groq
+Task types: chat, classification_extraction, summarization, code_generation, rag_qa, agentic
+Quality requirements: must_stay_frontier, good_enough, cheapest_that_works
 ```
 
-## Output schema (TypeScript / Zod contract)
+### Response shape
 
-The implementation schema is authoritative. Keep this JSON example aligned with it.
+`POST /api/v1/intake` accepts `{ "description": "..." }` and returns a standard API `{ "data": ... }` envelope. Its data contains `workloads` and `inferredFields`:
 
 ```json
 {
   "workloads": [
     {
       "provider": "openai",
-      "modelId": null,
-      "modelDescription": "GPT-4-class model",
-      "requestsPerMonth": 40000,
-      "avgInputTokens": 2500,
-      "avgOutputTokens": 500,
+      "modelId": "gpt-6.2-sol",
+      "monthlyRequests": 40000,
+      "inputTokensPerRequest": 2500,
+      "outputTokensPerRequest": 500,
       "taskType": "chat",
-      "qualityRequirement": "good_enough_is_fine",
-      "repeatedPrefixSharePercent": 60,
-      "batchEligibleSharePercent": 0,
-      "inferredFields": ["avgInputTokens", "avgOutputTokens"],
-      "inferenceNotes": {
-        "avgInputTokens": "Not specified; left null in production schema unless the user confirms an estimate.",
-        "avgOutputTokens": "Not specified; left null in production schema unless the user confirms an estimate."
-      }
+      "qualityRequirement": "good_enough",
+      "cacheableInputSharePercent": 0,
+      "batchEligibleSharePercent": 0
     }
+  ],
+  "inferredFields": [
+    { "workloadIndex": 0, "field": "monthlyRequests" }
   ]
 }
 ```
 
-For the production implementation, prefer `null` over illustrative token counts when those counts were not present in the user's description. The example above demonstrates shape only and must not be used as a default extracted answer.
+All nine workload fields are required by the Gemini response schema. `modelId` is a string, not nullable. The backend accepts 1–20 extracted workloads and up to 200 inferred-field markers. Each workload is checked against the shared Zod schema: positive monthly requests, nonnegative token counts, bounded values, supported enums, and percentages from 0 to 100. The calculator accepts up to 50 total rows, so the frontend enforces that aggregate limit when appending AI results.
+
+The example is illustrative only. Gemini should mark a field inferred when it supplies a default; it must not represent an unstated value as user-provided.
 
 ## Failure handling
 
-- Invalid JSON: return a structured extraction error and keep the manual form available.
-- Schema failure: reject the entire extraction result or explicitly surface line-level validation errors; never calculate from partially trusted data.
-- Timeout/provider error: show a non-blocking message and allow manual entry.
-- Daily budget exhausted: do not call the provider; show that AI intake is temporarily unavailable.
-- User edits: clear or update the inferred marker for the edited field and retain a review audit if needed.
+- Missing Gemini configuration or an unpriced configured intake model returns a service error; manual workload entry remains available.
+- Invalid JSON, empty output, provider failures, or Zod schema failures are rejected. The backend does not calculate from partial or unvalidated output.
+- Intake descriptions are trimmed and limited by `MAX_INTAKE_CHARS` (default 4,000); the provider call has a 30-second timeout and 768-token output limit.
+- A daily budget reservation is required before the provider call. Provider token usage updates recorded spend when returned.
+- The UI appends valid extracted rows after existing workloads and leaves them editable. On failure, existing manual rows remain available.
 
 ## Prompt evolution log
 
-Complete after testing:
-- Initial prompt version and date: [ADD]
-- Input that broke it: [REAL TEST INPUT]
-- Failure observed: [ACTUAL OUTPUT]
-- Change made: [PROMPT OR SCHEMA CHANGE]
-- Regression test: [TEST FILE / CASE]
+- **Initial issue (2026-12-20):** Passing the complete generated schema to Gemini produced a 400 response because the provider reported too many schema states. A separate response used unsupported enum values such as `support chat` and `medium`.
+- **Change:** Replaced the large generated provider schema with a compact explicit JSON schema, enumerated the allowed provider/task/quality values in the system instruction, and retained full Zod validation after generation. Missing values now receive documented defaults and are marked in `inferredFields`.
+- **Verification:** The original workload description returned HTTP 200 with 500,000 monthly requests, 800 input tokens, 250 output tokens, `chat`, and `good_enough`. This was a live manual provider check; there is no provider-backed automated regression test.
+- **Follow-up:** Keep the enum list and example aligned with `intake.service.ts` and `intake.validation.ts` whenever the API contract changes.

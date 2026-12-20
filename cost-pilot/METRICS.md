@@ -14,6 +14,8 @@ This metric is more useful than daily active users because most teams only revis
 
 ## What to instrument first
 
+**Implementation status:** The events below are a measurement plan. They are not currently instrumented in the frontend or backend, so no live product metrics or conversion results are claimed.
+
 - Acquisition source and landing-page campaign.
 - Workload form start, line added/removed, and form completion.
 - AI extraction attempted/succeeded/failed, schema-validation failure, inferred-field count, and manual fallback.

@@ -1,87 +1,86 @@
 # Architecture
 
-## Proposed stack
+## Implemented stack
 
-- **Frontend:** Next.js App Router, React, TypeScript, Tailwind CSS.
-- **Backend:** Next.js Route Handlers / server actions for the small MVP API surface.
-- **Database:** PostgreSQL (Neon or Supabase) with a typed query layer.
-- **Validation:** Zod schemas shared by server and client where appropriate.
-- **LLM extraction:** one server-side provider adapter returning schema-constrained JSON.
-- **Email:** Resend transactional email.
-- **Hosting:** Vercel; GitHub Actions for CI.
+- **Frontend:** Next.js App Router, React, TypeScript, and Tailwind CSS, deployed at [costpilot-meterline.vercel.app](https://costpilot-meterline.vercel.app/).
+- **Backend:** Express and TypeScript in the separate `cost-pilot-backend` project, deployed at [cost-pilot-backend.vercel.app](https://cost-pilot-backend.vercel.app/).
+- **Database:** PostgreSQL on Neon, accessed with Prisma and the PostgreSQL adapter.
+- **Validation:** Zod schemas validate request bodies and Gemini output at the backend boundary.
+- **LLM extraction:** Gemini through `@google/genai`; configured default model is `gemini-3.1-flash-lite`.
+- **Email:** Nodemailer over Gmail SMTP. PDFKit renders the report attachment in memory.
+- **Hosting:** Vercel hosts the frontend and Express backend as separate projects.
 
-This stack keeps the product in one TypeScript repository, supports server-only secrets and dynamic report metadata, and avoids operating a separate API service for an MVP. If implementation differs, update this document rather than claiming an unbuilt design.
+The frontend calls the backend through `NEXT_PUBLIC_API_BASE_URL`. Provider credentials and database access remain in the backend environment. The backend enables CORS for `FRONTEND_ORIGIN`.
 
 ## System diagram
 
 ```mermaid
 flowchart TD
-    U[Visitor] --> W[Next.js workload UI]
-    W -->|Manual input| V[Zod validation]
-    W -->|Plain-English description| API[Server extraction endpoint]
-    API --> RL[IP rate limit + daily budget guard]
-    RL --> LLM[LLM provider]
-    LLM --> V
-    V -->|Validated fields + inferred flags| REVIEW[User review and edit]
-    REVIEW --> ENGINE[Deterministic cost engine]
-    ENGINE --> RESULTS[Results and lever breakdown]
-    RESULTS --> SAVE[Save report request]
-    SAVE --> DB[(PostgreSQL)]
-    SAVE --> EMAIL[Transactional email]
-    RESULTS --> PUBLIC[Public report route]
-    PUBLIC --> DB
-    PUBLIC --> OG[Dynamic Open Graph image]
+    U[Visitor] --> FE[Next.js frontend]
+    FE -->|GET pricing| API[Express API]
+    FE -->|Manual workloads| API
+    FE -->|Description| INTAKE[Gemini intake route]
+    INTAKE --> RATE[IP rate limit and daily budget reserve]
+    RATE --> GEMINI[Gemini API]
+    GEMINI --> ZOD[Zod result validation]
+    ZOD --> REVIEW[Editable workload list]
+    FE -->|POST reports| CALC[Deterministic cost engine]
+    REVIEW --> CALC
+    CALC --> DB[(Neon PostgreSQL via Prisma)]
+    FE -->|GET report UUID| API
+    API --> DB
+    FE -->|POST lead with report UUID| LEADS[Lead service]
+    LEADS --> DB
+    LEADS --> PDF[PDFKit in-memory PDF]
+    PDF --> SMTP[Nodemailer and Gmail SMTP]
+    SMTP --> MAIL[Recipient inbox]
 ```
 
-## Data flow: plain English to report
+## Workload and report flow
 
-1. The visitor enters a workload description. The browser enforces a maximum character count for usability; the server independently enforces it for security.
-2. The server checks IP rate limits and the daily LLM spend budget before calling the provider.
-3. The extraction prompt asks for structured workload lines and an explicit list of inferred fields. It must not calculate prices, savings, or model recommendations.
-4. The server parses the response and validates it against the Zod schema. Invalid JSON, missing fields, unsupported enum values, timeout, or provider errors produce a clear fallback response.
-5. The visitor reviews and edits extracted values. The UI marks inferred values and does not run calculations until the user confirms.
-6. The deterministic engine looks up a versioned price catalogue and task-specific model tier catalogue.
-7. The engine applies levers in a fixed order and prevents savings from overlapping.
-8. The results are shown immediately. On save, private lead fields and the report are persisted separately or access-controlled.
-9. The public report endpoint returns only approved fields. Email and company name must never be serialized into public JSON, metadata, or OG image inputs.
+1. The frontend loads the pricing catalog from `GET /api/v1/pricing` and lets the visitor add one or more workload lines manually.
+2. The optional **Plan with Cost Pilot AI** action sends a plain-English description to `POST /api/v1/intake`. The server checks the configured model, applies the rate limit and daily budget reservation, and sends the request to Gemini.
+3. Gemini returns workload lines and inferred-field markers using a compact response schema. The backend validates the full response with Zod, including enums, value ranges, and workload-count limits. The UI appends returned workloads to the existing list so the visitor can edit or remove them.
+4. `POST /api/v1/reports` validates the workload request, recalculates costs on the server, stores a public report UUID and a calculation snapshot, then returns the ID.
+5. The frontend loads `GET /api/v1/reports/:id` and renders the saved calculation. The public response does not include lead details.
+6. When a visitor submits an email on a saved report, `POST /api/v1/leads` stores the lead separately. If Gmail SMTP is configured, the backend creates a PDF from the saved snapshot and emails it with the online report link.
 
-## Cost-engine order and non-overlap
+`GET /` returns basic service status, `GET /health` returns a health response, and `GET /api/v1` lists the API endpoints.
 
-1. **Baseline:** calculate current model list-price cost.
-2. **Model downgrade:** select the recommended replacement model and recalculate the full workload at that model's rates. This becomes the new scenario baseline.
-3. **Caching:** apply only to eligible repeated-prefix input tokens on the selected model, using that model/provider's actual cache-write and cache-read rules. Do not also claim caching savings on the model that was replaced.
-4. **Batch:** apply only to the remaining batch-eligible traffic and only where the provider publishes an applicable batch price/discount. Model the cache and batch interaction using the provider's documented combined rates; if unavailable, do not stack the discounts.
-5. **Routing:** apply to a declared share of eligible easy requests. Split traffic between the small model and the retained model, then recalculate both portions. Do not apply the downgrade saving again to traffic already routed.
-6. **Committed capacity:** show a separate illustrative 20% discount on eligible remaining list-price spend, clearly labelled as an assignment assumption and not a public Meterline offer.
+## Cost calculation order
 
-The implementation should use mutually exclusive traffic buckets or explicit sequential recalculation, not add independent percentages together.
+The cost engine runs without an LLM and applies levers sequentially so savings do not overlap:
 
-## Why this stack
+1. **Baseline:** calculate the current model's token cost from monthly request and token inputs.
+2. **Model selection:** find catalog models permitted by the quality requirement and calculate the recommended model cost.
+3. **Prompt caching:** apply the cacheable input share only when a cached-input rate exists for the model.
+4. **Batch processing:** apply eligible batch rates to the non-cached input share and eligible output share only when the catalog contains batch prices.
+5. **Traffic routing:** for classification/extraction and summarization workloads with a non-frontier requirement, route 30% of traffic to the lowest-cost economy option.
+6. **Committed capacity:** apply the configured 0–20% illustrative discount to remaining spend. The default 20% is an assignment assumption, not a provider quote.
 
-Next.js and TypeScript fit the existing React ecosystem and allow UI, server endpoints, report routes, and dynamic social metadata in one project. PostgreSQL is appropriate for relational report/lead data and constraints. Zod provides runtime validation at the trust boundary. A server-side LLM adapter keeps keys out of the browser. Resend handles transactional report links without building email infrastructure.
-
-## Bounded LLM cost and latency
-
-- LLM used only for extraction; calculations never call an LLM.
-- Maximum request body and description length enforced server-side.
-- Per-IP rate limit and abuse controls on extraction and lead endpoints.
-- Hard daily key-spend ceiling below or equal to the assignment's $5/day maximum; stop calls before the cap, fail closed, and show manual-entry fallback.
-- Short timeout, bounded output tokens, one extraction attempt by default, no automatic retry loop.
-- Use a low-cost model appropriate for structured extraction; log token usage and estimated cost without logging sensitive raw workload text unnecessarily.
-- Validate provider response and reject malformed output.
-- Keep a manual form available if the LLM is disabled, unavailable, or over budget.
+The provider catalog is static in `src/modules/pricing/catalog.ts`. Each entry contains a source URL and check date. Model availability, rates, cache rules, and batch terms should be rechecked before launch or when providers change their offers.
 
 ## Data and privacy
 
-Suggested entities: `reports`, `leads`, `price_snapshots`, and optionally `report_events`. Public report identifiers should be unguessable. Public queries must select an allowlist of fields rather than returning database rows wholesale. Store consent timestamp and email purpose. Define retention and deletion behaviour before launch.
+Prisma stores three entities in Neon:
 
-## Scaling to 10,000 reports/day
+- `Report`: public UUID, calculation JSON snapshot, and creation time.
+- `Lead`: email and optional company/role/spend fields, related to a report when supplied.
+- `DailyLlmBudget`: UTC-day reservation balance and recorded Gemini spend.
 
-- Move report generation and email delivery to a durable queue.
-- Add database indexes on public report ID, creation time, and lead/report relationship.
-- Cache immutable price/model catalogue versions.
-- Use connection pooling and database read replicas if measurements justify them.
-- Generate OG images asynchronously and cache them at the CDN.
-- Apply global and per-IP rate limits, bot detection, request quotas, and provider spend alarms.
-- Add observability for latency, extraction failures, cost per successful extraction, report-save failures, and database saturation.
-- Load-test before scaling infrastructure; 10,000 reports/day averages about 0.12 reports/second, but peak traffic and burst behaviour determine capacity.
+Lead details are kept separate from the public report snapshot. Anyone with a report UUID can view the calculation, so report links should be treated as shareable public links. PDF generation uses the saved report snapshot and does not write temporary report files to disk.
+
+## Deployment and configuration
+
+The frontend Vercel project sets `NEXT_PUBLIC_API_BASE_URL` to the deployed backend's `/api/v1` URL. The backend Vercel project sets `DATABASE_URL`, `FRONTEND_ORIGIN`, `REPORT_BASE_URL`, optional Gemini variables, and Gmail SMTP variables. `src/app.ts` both exports the Express app by name for the local server and default for Vercel's Express function detection. `src/server.ts` starts the local listener.
+
+The Express process has in-memory IP rate limiters. This is suitable for the current single-service MVP but is not shared across concurrent or separate instances. The frontend and backend should be redeployed after changing their corresponding Vercel environment variables.
+
+## Operational boundaries and next steps
+
+- Manual workload entry works if Gemini is unavailable or disabled. Extraction failures return an error and the UI keeps the manual workflow available.
+- The Gemini route uses bounded description and output sizes and a daily budget reservation. The calculator never calls Gemini.
+- Gmail delivery depends on valid SMTP credentials and an available Gmail account. The report form distinguishes missing SMTP configuration from send failure.
+- Automated tests cover calculation and API validation, but the real Gemini request, Gmail delivery, PDF attachment in an inbox, and full browser flows are not all covered by CI.
+- Before release, redeploy the latest backend changes and smoke-test `/`, `/health`, `/api/v1`, intake, report creation/read, and report email delivery.
+- For higher traffic, move rate limits to a shared store, add durable email delivery, and monitor database saturation, provider latency, and Gemini spend.

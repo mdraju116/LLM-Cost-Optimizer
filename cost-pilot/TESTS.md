@@ -1,41 +1,46 @@
-# Automated Tests
+# Tests and Verification
 
-> Replace the example paths with the actual test files and test names in the repository. The minimum is eight automated tests: at least five cost-engine tests (including a no-double-counting test) and at least two LLM-output validation tests.
+## Automated backend tests
 
-## Cost engine (minimum five)
+The automated Vitest suite is in `../cost-pilot-backend/tests/`. The frontend has no separate test script or automated browser-test suite.
 
-| Test file | Test case | Expected result |
-|---|---|---|
-| `src/lib/cost-engine.test.ts` | Calculates baseline input and output token cost | Exact expected monthly cost from fixture rates |
-| `src/lib/cost-engine.test.ts` | Calculates model downgrade scenario | Uses replacement model prices and preserves workload volume |
-| `src/lib/cost-engine.test.ts` | Calculates prompt-cache read/write scenario | Applies provider-specific cache rules only to repeated-prefix tokens |
-| `src/lib/cost-engine.test.ts` | Calculates batch-eligible traffic | Applies batch price only to eligible share |
-| `src/lib/cost-engine.test.ts` | Prevents lever double-counting | Sequential scenario total is not the sum of overlapping independent savings |
-| `src/lib/cost-engine.test.ts` | Calculates routing split | Weighted small-model and retained-model costs sum to the routed scenario |
-| `src/lib/cost-engine.test.ts` | Applies 20% committed-capacity assumption | Discount is explicit and applied once to eligible residual spend |
+| File | Coverage |
+| --- | --- |
+| `tests/calculator.test.ts` | Token-cost calculation, unknown model rejection, multiple workload totals, frontier-only recommendations, and models without batch prices |
+| `tests/optimization.test.ts` | Non-overlapping savings, task-based routing, committed-capacity discount order, and disjoint caching/batch shares |
+| `tests/api.test.ts` | Pricing catalog response, invalid calculator input, invalid intake input before Gemini is called, and JSON 404 handling |
 
-## LLM extraction validation (minimum two)
+**Verified locally on 2026-12-20:** 3 files passed, 13 tests passed; backend typecheck and build passed.
 
-| Test file | Test case | Expected result |
-|---|---|---|
-| `src/lib/intake-schema.test.ts` | Accepts valid structured workload output | Parsed object conforms to schema |
-| `src/lib/intake-schema.test.ts` | Rejects malformed or incomplete output | Validation error; no cost calculation is triggered |
-| `src/lib/intake-schema.test.ts` | Marks inferred fields | Missing/ambiguous values are flagged and surfaced for review |
+From the backend directory:
 
-## Additional recommended tests
-
-- Public report serializer omits email and company name.
-- Input size limit rejects oversized descriptions.
-- Rate limiter blocks requests over the configured threshold.
-- Daily budget guard prevents calls once the configured ceiling would be exceeded.
-- Manual form works when extraction is disabled or throws.
-- Unknown model IDs and stale price catalogue versions fail safely.
-- Zero requests, zero tokens, and 100% cache/batch edge cases do not produce `NaN` or negative costs.
-
-## How to run
-
-```bash
+```sh
 npm test
+npm run typecheck
+npm run build
 ```
 
-Record the actual command, test runner, and result here. CI must run the same test suite.
+From the frontend directory:
+
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Live integration checks performed
+
+- Historical smoke checks: Neon report create/read/delete, a real Gemini intake request returning HTTP 200, and local PDF MIME generation with an `application/pdf` attachment named `cost-pilot-report.pdf`.
+- User-confirmed product flow: the app reported that the report PDF and share link were emailed successfully. The recipient has not yet confirmed opening the attachment in this checklist.
+- Verified live HTTP 200 responses on 2026-12-20 from the frontend root, backend root, `/health`, and `/api/v1`.
+- Verified the deployed pricing endpoint returns 16 models. It still reports the old Mistral Small 4 ID `mistral-small-4`; the local catalogue has since been corrected to the official ID `mistral-small-2603` and needs redeployment.
+- Verified the compiled Express app has a callable default export for Vercel.
+
+These live checks are manual smoke checks, not repeatable automated tests. No API test sends email or calls Gemini; the automated intake test rejects invalid input before making a provider request.
+
+## Remaining release checks
+
+- Redeploy the backend with the corrected Mistral Small 4 model ID, then confirm the live pricing endpoint and calculate a report using that model.
+- Ask the recipient to confirm that the delivered PDF opens and contains the saved report; the user has confirmed successful email delivery, but attachment contents have not been confirmed from the inbox.
+- Perform a browser-level pass on mobile and desktop for AI append behavior, reset, report creation, and report email feedback. These flows do not yet have automated end-to-end tests.
+- Complete and document the assignment's three real 10–15 minute conversations with people who pay for LLM APIs. `CUSTOMER_CONVERSATIONS.md` is still a blank template; do not fabricate entries.

@@ -1,46 +1,27 @@
 # Retrospective
 
-> The assignment requires 150–400 words for each answer. These are structured prompts, not fabricated personal experiences. Complete them after the six-day build using your actual bugs, decisions, experiments, and AI-tool usage.
-
 ## 1. The hardest bug, and how I found it
 
-**Write 150–400 words.** Describe one real bug that materially slowed the build. Include:
-- What the user-visible symptom was.
-- Your first hypothesis and why it seemed plausible.
-- The debugging steps and evidence you gathered.
-- At least one approach that did not work.
-- The root cause and the fix.
-- The regression test you added and what you learned.
-
-**Evidence to attach:** relevant commit(s), test name, and (if useful) a short log excerpt.
+The most confusing deployment bug was that the API worked locally and built successfully, but Vercel showed a function invocation failure. At first, the dependency-install warnings looked suspicious. I checked the lines around the failure and saw that installation had completed; the runtime instead reported that `src/app.js` had no valid default export. The entry module exported `app` by name, so Vercel could import it but could not identify the Express handler it should run. There had also been a separate TypeScript error where Helmet's default import resolved as a module namespace rather than a callable middleware. I fixed that with Node's `createRequire`, then added `export default app` while retaining the named export for the local server. I verified the compiled module exported a function, rebuilt the backend, and ran the 13 existing tests. I then added a root status response and an API index route after direct browser visits to `/` and `/api/v1` returned `NOT_FOUND`. The deployment issue taught me to distinguish install warnings, TypeScript errors, and serverless entrypoint errors rather than treating them as one build problem. I did not add a dedicated Vercel invocation regression test; the default export was checked in the built module and the API suite passed.
 
 ## 2. A decision I reversed during the week
 
-**Write 150–400 words.** Explain the original decision, the evidence that challenged it, the alternative you adopted, and the measurable or practical trade-off. Avoid presenting a planned change as if it happened.
+The first calculator flow was a frontend demo. It calculated with a local illustrative model table and put the report data into the URL. That made the screen easy to preview, but it did not use the configured database, provider catalog, or email service. After the product was connected to the backend, I replaced that flow: the frontend now loads the catalog from the API, posts workloads to create a saved report, and opens the report by its public ID. The report is calculated on the backend and can be emailed as a PDF attachment with a share link. I kept the sample report route so visitors can still preview the layout, but labelled it as a sample and directed its CTA to the live calculator. The practical trade-off is that creating a real report now depends on the backend being deployed and `NEXT_PUBLIC_API_BASE_URL` being correct. Manual workload entry remains available when Gemini is unavailable. The user-requested AI flow appends extracted workloads instead of replacing the fields already entered. This reversal moved the app from a UI prototype to a connected product while keeping an explicit sample path.
 
-## 3. How the intake prompt evolved
+## 3. How the intake prompt and schema evolved
 
-**Write 150–400 words.** Include one exact workload description that broke an early prompt/parser version. Show:
-- The original input.
-- The incorrect or incomplete extraction.
-- Why the schema/prompt allowed the failure.
-- The prompt/schema/validation change.
-- The corrected result and a regression test.
-
-Do not claim an example occurred unless you actually tested it.
+The input I used to reproduce an intake failure was: “I need 500000 support chat requests each month, with 800 input tokens and 250 output tokens per request.” Initially, the backend passed a JSON Schema generated from the complete Zod result schema to Gemini. Gemini returned a 400 response saying the schema produced too many states for serving. The backend caught that provider error and showed only a generic `AI intake failed` message, so the UI symptom did not identify the schema as the cause. I replaced the generated provider schema with a smaller JSON Schema that contains the required fields and explicit allowed enums for provider, task type, and quality requirement. Full range, count, and value validation remains in Zod after the model responds. I also made the prompt state the enum values and known priced provider/model pairs. With `gemini-3.1-flash-lite`, the same input returned one workload with 500,000 requests, 800 input tokens, 250 output tokens, task type `chat`, and quality requirement `good_enough`. The real HTTP intake route then returned 200. I did not add a provider-dependent automated regression test; the evidence was a live request plus the passing backend build and existing tests. The lesson was that response constraints should be compact at the provider boundary, while application validation can remain strict.
 
 ## 4. How I used AI coding tools
 
-**Write 150–400 words.** Name the tools actually used (for example, ChatGPT, Codex, OpenCode, Claude, or Cursor), what each helped with, what you reviewed manually, and one concrete incorrect suggestion you caught. Explain how you verified the correction through documentation, code inspection, or tests. Do not claim tools you did not use.
+I used ChatGPT through Codex to inspect the frontend and backend, make implementation changes, run commands, and diagnose provider and deployment failures. I also consulted the installed Next.js documentation for the current App Router conventions, the official Vercel Express documentation for the required entrypoint export, and the Nodemailer and PDFKit documentation for SMTP and PDF stream handling. I reviewed the code and runtime results rather than treating generated changes as correct by default. One concrete bad model output during intake used `taskType: "support chat"` and `qualityRequirement: "medium"`, neither of which is in the application schema. That exposed that the system prompt said “use allowed enums” without enumerating them once the provider schema had been compacted. I added the allowed values to both the compact provider schema and prompt, then retained server-side Zod parsing as the final check. Another issue was the Vercel default-export requirement: a local build alone did not prove that Vercel could invoke the app. I checked the deployment error against the official Express-on-Vercel guidance, added the default export, and verified the compiled export was callable. I did not use Cursor, Claude, or another coding assistant during this work.
 
 ## 5. Self-rating
 
-Give a score from 1–10 and one evidence-based sentence for each:
-
 | Dimension | Rating | Reasoning and evidence |
 |---|---:|---|
-| Discipline | [1–10] | [Build-log consistency and commits across the actual work window] |
-| Code quality | [1–10] | [Types, abstractions, tests, readability, known debt] |
-| Design sense | [1–10] | [Usability, accessibility, responsive behaviour, user feedback] |
-| Problem-solving | [1–10] | [A specific debugging or trade-off example] |
-| Product thinking | [1–10] | [User conversations, trust, acquisition, and honest savings claims] |
+| Discipline | 6/10 | The build log was updated, but hours were not tracked and the implementation does not have a complete commit-by-commit record. |
+| Code quality | 8/10 | The API uses TypeScript and Zod, report data is separated from lead data, and all 13 backend tests plus frontend lint, typecheck, and build checks passed; live-provider and Vercel cases still need dedicated automated coverage. |
+| Design sense | 8/10 | The UI supports responsive workloads, visible AI extraction state, reset, active navigation, and clear report feedback; repeated user feedback drove several concrete refinements. |
+| Problem-solving | 9/10 | The Gemini schema issue and Vercel export issue were traced to distinct causes and verified with live requests or built output. |
+| Product thinking | 8/10 | The app keeps manual entry, makes AI output editable, shows assumptions and pricing dates, separates lead details from public reports, and avoids unsupported customer or savings claims. |
