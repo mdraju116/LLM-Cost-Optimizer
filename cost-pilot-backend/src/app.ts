@@ -20,6 +20,7 @@ app.use(helmet());
 app.use(cors({ origin: env.FRONTEND_ORIGIN }));
 app.use(express.json({ limit: "64kb" }));
 
+app.get("/", (_req, res) => res.json({ name: "Cost Pilot API", status: "ok", health: "/health", apiBase: "/api/v1" }));
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use("/api/v1/intake", intakeRoute);
 app.use("/api/v1/pricing", pricingRoute);
