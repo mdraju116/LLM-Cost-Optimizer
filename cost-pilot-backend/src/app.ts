@@ -22,6 +22,18 @@ app.use(express.json({ limit: "64kb" }));
 
 app.get("/", (_req, res) => res.json({ name: "Cost Pilot API", status: "ok", health: "/health", apiBase: "/api/v1" }));
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
+app.get("/api/v1", (_req, res) => res.json({
+  name: "Cost Pilot API",
+  version: 1,
+  endpoints: [
+    { method: "POST", path: "/api/v1/intake", description: "Extract workloads from a plain-English description." },
+    { method: "GET", path: "/api/v1/pricing", description: "Get the model pricing catalog." },
+    { method: "POST", path: "/api/v1/calculate", description: "Calculate workload costs and optimization estimates." },
+    { method: "POST", path: "/api/v1/reports", description: "Create and save a report." },
+    { method: "GET", path: "/api/v1/reports/:id", description: "Get a saved public report." },
+    { method: "POST", path: "/api/v1/leads", description: "Save a lead and email the report PDF." },
+  ],
+}));
 app.use("/api/v1/intake", intakeRoute);
 app.use("/api/v1/pricing", pricingRoute);
 app.use("/api/v1/calculate", calculatorRoute);
