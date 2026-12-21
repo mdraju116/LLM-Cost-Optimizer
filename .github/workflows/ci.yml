@@ -12,12 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             cost-pilot/package-lock.json
@@ -31,17 +31,21 @@ jobs:
         working-directory: cost-pilot
         run: npm run lint
 
-      - name: Type-check frontend
-        working-directory: cost-pilot
-        run: npx tsc --noEmit
-
       - name: Build frontend
         working-directory: cost-pilot
         run: npm run build
 
+      - name: Type-check frontend
+        working-directory: cost-pilot
+        run: npx tsc --noEmit
+
       - name: Install backend dependencies
         working-directory: cost-pilot-backend
         run: npm ci
+
+      - name: Build backend
+        working-directory: cost-pilot-backend
+        run: npm run build
 
       - name: Type-check backend
         working-directory: cost-pilot-backend
@@ -50,7 +54,3 @@ jobs:
       - name: Test backend
         working-directory: cost-pilot-backend
         run: npm test
-
-      - name: Build backend
-        working-directory: cost-pilot-backend
-        run: npm run build
