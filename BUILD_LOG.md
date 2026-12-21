@@ -39,7 +39,7 @@
 **Tomorrow:** Continue implementing and testing the core cost calculation and optimization functionality.
 
 ## Day 5 - 2026-12-20
-**Hours worked:** Not tracked
+**Hours worked:** 7
 
 **Shipped today:**
 - Connected the Next.js frontend to the Express API for pricing, Gemini intake, report creation, report loading, and lead capture.
@@ -55,16 +55,20 @@
 
 **Deployment status:** The backend was redeployed. The owner later confirmed the root status and `/api/v1` index responses in production.
 
-## Pre-submission review — 2026-12-20
 
-**Hours worked:** Not tracked
+
+## Day 6 - 2026-12-21
+
+**Hours worked:** 4
 
 **Shipped today:**
 - Reconciled the Gemini prompt documentation with the implemented response schema, enum values, defaults, and Zod validation.
 - Rechecked provider pricing sources and corrected the Mistral Small 4 API model ID in the local catalogue to `mistral-small-2603`.
-- Documented that DeepSeek and Groq currently have only two public priced API model families in the selected catalogues; no third-tier model or price was invented.
+- Documented that DeepSeek and Groq each have only two selected public-priced API models; no third-tier model or price was invented. Groq's Llama 3.1 8B and Llama 3.3 70B entries are marked contact-sales and excluded.
 - Ran backend tests (13 passed), backend typecheck and build, and frontend lint, TypeScript check, and production build.
 - Confirmed live HTTP 200 responses from the deployed frontend, backend root, `/health`, and `/api/v1`.
 - After pushing commit `243f6cc`, confirmed the deployed pricing catalogue serves `mistral-small-2603`; a non-persistent live calculation using that model returned HTTP 200.
+- Reconciled the submission documentation and local Groq catalogue against the official model pages; re-ran the backend suite (13 tests) and production build after restoring only the two public-priced GPT-OSS entries.
+- Rechecked the selected model IDs and prices against official OpenAI, Anthropic, Google, Mistral, DeepSeek, and Groq documentation; aligned catalogue check dates and the submission pricing notes.
 
-**Still to do:** Complete the three real customer conversations and final browser/email checks before submission.
+**Research status:** Three role-only customer conversations (10, 12, and 13 minutes) are now documented in `CUSTOMER_CONVERSATIONS.md`. The records contain participant-provided estimates and quotes; they are not audited billing data.

@@ -25,16 +25,16 @@ export function ProductPreview() {
               </div>
               <div>
                 <p className="text-[13px] font-semibold text-[#1d2a23]">Workload overview</p>
-                <p className="mt-0.5 text-[11px] text-[#829087]">Illustrative product preview</p>
+                <p className="mt-0.5 text-[11px] text-[#829087]">Example cost analysis</p>
               </div>
             </div>
             <span className="rounded-full border border-[#e5eae2] bg-[#fbfcfa] px-2.5 py-1 text-[10px] font-medium text-[#718077]">SAMPLE DATA</span>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 p-4 sm:p-5">
-            <PreviewMetric label="Workloads" value="03" detail="across 2 providers" />
-            <PreviewMetric label="Baseline" value="—" detail="based on your inputs" />
-            <PreviewMetric label="Scenarios" value="04" detail="compared side by side" />
+            <PreviewMetric label="Workloads" value="03" detail="in this example" />
+            <PreviewMetric label="Providers" value="02" detail="with priced models" />
+            <PreviewMetric label="Cost levers" value="03" detail="to review" />
           </div>
 
           <div className="mx-4 mb-4 rounded-xl border border-[#e9ede7] bg-white sm:mx-5 sm:mb-5">

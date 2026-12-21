@@ -3,7 +3,7 @@
 **Currency:** USD  
 **Unit:** USD per 1 million tokens unless stated otherwise.  
 **Document updated:** 2026-12-21  
-**Other provider pricing last checked:** 2026-12-20  
+**Other provider pricing last checked:** 2026-12-21
 **DeepSeek and Groq rechecked:** 2026-12-21
 
 > Provider prices and model availability change frequently. The live price catalogue in code must store a source URL, checked date, model ID, price unit, and effective notes for every entry. Re-check all prices immediately before submission. Do not infer a price for a model whose official page says "contact sales".
@@ -11,7 +11,7 @@
 ## OpenAI
 
 - **Official pricing:** https://developers.openai.com/api/docs/pricing
-- **Last checked:** 2026-12-20.
+- **Last checked:** 2026-12-21.
 - The official page lists per-model input, output, cached-input, and service-tier pricing.
 - Capture the exact model ID and selected standard tier from the page when populating the catalogue.
 - Example entries in the existing project catalogue:
@@ -26,7 +26,7 @@
 
 - **Official pricing:** https://platform.claude.com/docs/en/about-claude/pricing
 - **Prompt caching:** https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-- **Last checked:** 2026-12-20.
+- **Last checked:** 2026-12-21.
 - Official prompt-caching documentation lists model-specific base input/output prices and cache writes/reads.
 - Example existing catalogue entry:
   - Claude Sonnet 5.5: $2 input / $10 output.
@@ -41,7 +41,7 @@
 
 - **Official pricing:** https://ai.google.dev/gemini-api/docs/pricing
 - **Google Cloud Model Garden pricing:** https://cloud.google.com/model-garden/pricing
-- **Last checked:** 2026-12-20.
+- **Last checked:** 2026-12-21.
 - Pricing is model-, modality-, region-, and context-length-dependent.
 - The official pricing page lists multiple Gemini 3.x and 3.1 variants. Do not mix preview and generally available model IDs.
 
@@ -65,7 +65,7 @@ Additional notes:
 ## Mistral
 
 - **Official pricing:** https://docs.mistral.ai/inference/pricing
-- **Last checked:** 2026-12-20.
+- **Last checked:** 2026-12-21.
 - The official page lists standard and batch prices and cached input where supported.
 
 ### Existing project catalogue entries
@@ -177,18 +177,21 @@ Each price record in code should include:
 type PriceRecord = {
   provider: string;
   modelId: string;
+  displayName: string;
+  qualityTier: "frontier" | "mid" | "economy";
   inputUsdPerMillion: number;
   outputUsdPerMillion: number;
   cachedInputUsdPerMillion?: number;
   cacheWriteUsdPerMillion?: number;
   batchInputUsdPerMillion?: number;
   batchOutputUsdPerMillion?: number;
-  currency: "USD";
   checkedAt: string; // YYYY-MM-DD
   sourceUrl: string;
   notes?: string;
 };
 ```
+
+The current implementation treats catalogue values as USD and does not store a separate `currency` property.
 
 Use provider-specific fields and pricing rules where a provider has special peak/off-peak, context-length, cache-duration, modality, or batch conditions.
 

@@ -4,7 +4,7 @@
 
 The initial target is a **staff-level or senior backend engineer / engineering manager at a 10–100-person B2B SaaS company** that has shipped one or more LLM-powered features and is paying for production API usage. The company is large enough to have recurring workloads and a meaningful bill, but too small to employ a dedicated inference-cost or ML-platform team. The buyer may be the CTO or VP Engineering; the hands-on user is usually the engineer responsible for the LLM integration.
 
-This is deliberately narrower than “AI startups.” A company experimenting with a weekend prototype has little recurring spend to optimise. A large enterprise may already have procurement agreements and internal routing infrastructure. The first useful segment is a growing SaaS team whose LLM bill has become visible but whose engineers are still focused on product delivery.
+This is deliberately narrower than “AI startups.” A company experimenting with a weekend prototype has little recurring spend to optimise. A large enterprise may already have procurement agreements and internal routing infrastructure. The useful segment is a SaaS team whose LLM bill is visible but whose engineers remain focused on product delivery.
 
 ## Trigger moment and search intent
 

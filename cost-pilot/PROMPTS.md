@@ -17,6 +17,53 @@ The system instruction in `../cost-pilot-backend/src/modules/intake/intake.servi
 - For an unknown current model, use the configured Gemini model and mark the provider and model fields as inferred.
 - Never calculate costs, savings, or recommendations.
 
+### Full system prompt
+
+The backend assembles this exact system instruction. The catalogue and configured model are interpolated at runtime; the lists below show the current values documented in this repository.
+
+```text
+Convert the user's description into structured LLM workload lines. Do not calculate cost, savings, or model recommendations. Allowed providers: openai, anthropic, google, mistral, deepseek, groq. Allowed task types: chat, classification_extraction, summarization, code_generation, rag_qa, agentic. Allowed quality requirements: must_stay_frontier, good_enough, cheapest_that_works. Use a provider and modelId pair from this priced catalog: openai/gpt-6.3-astra, openai/gpt-6.2-sol, openai/gpt-6-luna, anthropic/claude-opus-5-5, anthropic/claude-sonnet-5-5, anthropic/claude-haiku-5-5, google/gemini-4-carbon, google/gemini-3.8-flash, google/gemini-3.1-flash-lite, mistral/mistral-large-4, mistral/mistral-small-2603, mistral/ministral-3b-2512, deepseek/deepseek-v4-pro, deepseek/deepseek-flash, groq/openai/gpt-oss-120b, groq/openai/gpt-oss-20b. Preserve supplied values exactly where possible. Mark every guessed or defaulted field in inferredFields using workloadIndex and field. If a value is missing, use a conservative default: 10000 monthly requests, 1000 input tokens, 300 output tokens, chat, good_enough, 0 cacheable share, 0 batch share. For an unknown current model use provider google and modelId gemini-3.1-flash-lite, and mark both inferred. Return only data matching the provided JSON schema.
+```
+
+The user message is the trimmed description from the request body. The provider call requests JSON output with the response schema below, a 768-token output limit, and a 30-second timeout.
+
+### Provider response JSON schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "workloads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "provider": { "type": "string", "enum": ["openai", "anthropic", "google", "mistral", "deepseek", "groq"] },
+          "modelId": { "type": "string" },
+          "monthlyRequests": { "type": "number" },
+          "inputTokensPerRequest": { "type": "number" },
+          "outputTokensPerRequest": { "type": "number" },
+          "taskType": { "type": "string", "enum": ["chat", "classification_extraction", "summarization", "code_generation", "rag_qa", "agentic"] },
+          "qualityRequirement": { "type": "string", "enum": ["must_stay_frontier", "good_enough", "cheapest_that_works"] },
+          "cacheableInputSharePercent": { "type": "number" },
+          "batchEligibleSharePercent": { "type": "number" }
+        },
+        "required": ["provider", "modelId", "monthlyRequests", "inputTokensPerRequest", "outputTokensPerRequest", "taskType", "qualityRequirement", "cacheableInputSharePercent", "batchEligibleSharePercent"]
+      }
+    },
+    "inferredFields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "workloadIndex": { "type": "integer" }, "field": { "type": "string" } },
+        "required": ["workloadIndex", "field"]
+      }
+    }
+  },
+  "required": ["workloads", "inferredFields"]
+}
+```
+
 ### Allowed enum values
 
 ```text

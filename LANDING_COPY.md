@@ -36,7 +36,7 @@ Stop Overpaying for LLM Usage
 
 ## Social proof
 
-No customer logos, testimonials, usage counts, or outcome claims are currently included. Add them only when they are supported by customer permission and evidence.
+**Social proof block:** No customer logos, testimonials, usage counts, or outcome claims are currently available. This is intentionally labelled as unavailable; add proof only when supported by customer permission and evidence. Do not imply the research conversations are endorsements.
 
 ## FAQ
 

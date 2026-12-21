@@ -17,7 +17,7 @@ export type PriceRecord = {
   notes?: string;
 };
 
-const CHECKED_AT = "2026-12-20";
+const CHECKED_AT = "2026-12-21";
 const OPENAI = "https://developers.openai.com/api/docs/pricing";
 const ANTHROPIC = "https://platform.claude.com/docs/en/about-claude/pricing";
 const GOOGLE = "https://ai.google.dev/gemini-api/docs/pricing";
@@ -41,7 +41,6 @@ export const pricingCatalog: PriceRecord[] = [
   { provider: "mistral", modelId: "ministral-3b-2512", displayName: "Ministral 3 3B", qualityTier: "economy", inputUsdPerMillion: 0.1, outputUsdPerMillion: 0.1, batchInputUsdPerMillion: 0.05, batchOutputUsdPerMillion: 0.05, checkedAt: CHECKED_AT, sourceUrl: MISTRAL },
   { provider: "deepseek", modelId: "deepseek-v4-pro", displayName: "DeepSeek V4 Pro", qualityTier: "frontier", inputUsdPerMillion: 1.32, outputUsdPerMillion: 3.96, cachedInputUsdPerMillion: 0.044, checkedAt: CHECKED_AT, sourceUrl: DEEPSEEK, notes: "Uses conservative peak rates. Official off-peak rates are 50% lower." },
   { provider: "deepseek", modelId: "deepseek-flash", displayName: "DeepSeek V4.1 Flash", qualityTier: "economy", inputUsdPerMillion: 0.3, outputUsdPerMillion: 1.2, cachedInputUsdPerMillion: 0.006, checkedAt: CHECKED_AT, sourceUrl: DEEPSEEK, notes: "Uses conservative peak rates. Official off-peak rates are 50% lower; only two priced model families are listed by the provider." },
-  { provider: "groq", modelId: "openai/gpt-oss-120b", displayName: "GPT-OSS 120B (Groq)", qualityTier: "frontier", inputUsdPerMillion: 0.15, outputUsdPerMillion: 0.60, checkedAt: GROQ_CHECKED_AT, sourceUrl: GROQ, notes: "Provisional frontier placement based on model scale and provider-described capabilities; validate for each workload." },
-  { provider: "groq", modelId: "llama-3.3-70b-versatile", displayName: "Llama 3.3 70B (Groq)", qualityTier: "mid", inputUsdPerMillion: 0.59, outputUsdPerMillion: 0.79, checkedAt: GROQ_CHECKED_AT, sourceUrl: GROQ, notes: "Provisional mid-tier placement; validate for each workload." },
-  { provider: "groq", modelId: "llama-3.1-8b-instant", displayName: "Llama 3.1 8B (Groq)", qualityTier: "economy", inputUsdPerMillion: 0.05, outputUsdPerMillion: 0.08, checkedAt: GROQ_CHECKED_AT, sourceUrl: GROQ, notes: "Provisional economy placement; validate for each workload." },
+  { provider: "groq", modelId: "openai/gpt-oss-120b", displayName: "GPT-OSS 120B (Groq)", qualityTier: "frontier", inputUsdPerMillion: 0.33, outputUsdPerMillion: 0.71, cachedInputUsdPerMillion: 0.17, checkedAt: GROQ_CHECKED_AT, sourceUrl: GROQ, notes: "Provisional frontier placement based on model scale and provider-described capabilities; automatic prefix caching is priced at $0.17/MTok." },
+  { provider: "groq", modelId: "openai/gpt-oss-20b", displayName: "GPT-OSS 20B (Groq)", qualityTier: "economy", inputUsdPerMillion: 0.17, outputUsdPerMillion: 0.36, cachedInputUsdPerMillion: 0.09, checkedAt: GROQ_CHECKED_AT, sourceUrl: GROQ, notes: "Automatic prefix caching is priced at $0.09/MTok." },
 ];

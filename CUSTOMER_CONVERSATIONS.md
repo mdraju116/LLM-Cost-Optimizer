@@ -26,17 +26,11 @@
 
 ### Notes
 
-The participant works as a Talent Management Executive at an organization with an approximate reported employee range of 51–200. The researcher reports that the participant uses Google Antigravity Premium for AI-assisted work.
+The participant uses Google Antigravity Premium and influences purchasing but does not manage API integrations. The reported US$10 monthly API spend is an estimate and is separate from subscription pricing. The discussion centred on whether productivity gains justify AI expense and how managers can understand that value.
 
-From a business and management perspective, the conversation explored how AI tools are adopted in professional workflows and how their value is evaluated. Relevant considerations include productivity improvements, subscription expenses, organizational AI adoption, and whether employees or departments have separate budgets for AI services.
+**Most surprising insight:** Lower spend alone is not enough; management also wants evidence that AI adoption creates value.
 
-The participant influences LLM API purchasing decisions but is not personally responsible for managing technical API integrations. The reported monthly API spend of approximately US$10 is an estimate and should not be confused with the price of an individual premium AI subscription.
-
-The conversation highlighted the importance of understanding whether AI adoption generates enough business value to justify its expenses. A cost report may therefore be more useful to management when it explains not only potential savings but also the business value and assumptions behind the estimates.
-
-**Most surprising insight:** Management may be interested in AI cost optimization, but reducing expenses alone is not enough. Decision-makers also want to understand whether AI adoption delivers sufficient value.
-
-**Potential product change:** Make Cost Pilot reports easier for non-engineering decision-makers to understand. Include clear explanations of estimated savings, assumptions, and the potential business value of optimization.
+**Potential product change:** Explain estimated savings and assumptions in language non-engineering decision-makers can use to discuss business value.
 
 ---
 
@@ -60,21 +54,11 @@ The conversation highlighted the importance of understanding whether AI adoption
 
 ### Notes
 
-The participant works as a Software Engineer at a software development organization with an approximate reported company size of 11–50 employees. The researcher reports that the participant uses a Claude Premium subscription.
+The participant uses a Claude Premium subscription and decides on LLM API purchasing. Estimated API spend was US$60–120 monthly; this is not audited and must not be combined with subscription charges. The conversation covered AI-assisted development and the risk that request volume can make a feature costly after launch. The participant also named smaller models, caching, shorter context, and batch processing as possible levers.
 
-The conversation explored the developer perspective on AI-assisted software development, including code generation, debugging, productivity, and the cost of accessing advanced AI capabilities.
+**Most surprising insight:** Underestimating endpoint volume can matter as much as choosing a high-priced model.
 
-The participant is a decision-maker for LLM API purchasing, with an estimated monthly API spend of approximately US$60–120. This figure is an estimate rather than independently verified billing data. A premium Claude subscription and direct Anthropic API usage are separate expenses and should not be combined without confirmation.
-
-An important concern raised was the risk of underestimating request volume. A feature that appears inexpensive during development may become expensive when its usage increases in production.
-
-The participant also highlighted several optimization opportunities: using smaller models for simpler tasks, caching repeated requests, reducing unnecessary context, and applying batch processing where appropriate.
-
-For Cost Pilot, this feedback supports collecting workload information such as monthly request volume, input tokens, output tokens, workload type, and quality requirements. Recommendations should consider technical suitability rather than selecting alternatives based on price alone.
-
-**Most surprising insight:** Cost risk can come from underestimating how frequently an endpoint is called, not only from model pricing. Production usage can make an apparently inexpensive feature costly.
-
-**Potential product change:** Improve model recommendation explanations by showing why a cheaper model may suit a particular workload, while making quality and performance trade-offs clear.
+**Potential product change:** Capture request volume and tokens, and explain the quality and performance trade-offs behind cheaper recommendations.
 
 ---
 
@@ -98,21 +82,11 @@ For Cost Pilot, this feedback supports collecting workload information such as m
 
 ### Notes
 
-The participant works in Infrastructure Operations and has a background in network operations. The researcher reports that the participant uses Claude Premium and Cursor Premium.
+The participant works in Infrastructure Operations, uses Claude Premium and Cursor Premium, and decides on API purchasing. The reported US$30–60 monthly API spend is an estimate, separate from subscriptions and cloud infrastructure. The discussion focused on tracing cost changes to individual services and making model recommendations technically realistic.
 
-The conversation explored monitoring, resource utilization, operational visibility, and technology cost management. These topics are relevant to technical teams that need to identify unexpected usage increases and understand which services are responsible for additional expenses.
+**Most surprising insight:** Identifying which service drove a cost increase can matter as much as the total bill.
 
-The participant is a decision-maker for LLM API purchasing, with an estimated monthly API spend of approximately US$30–60. This is an approximate figure and has not been independently verified.
-
-An important distinction is that cloud infrastructure expenses, AI subscriptions, and direct LLM API expenses are separate categories. The use of premium AI subscriptions does not, by itself, establish direct API expenditure.
-
-The participant emphasized the importance of visibility when different services generate expenses independently. A centralized view of workload-level costs could help technical teams understand where spending increases originate.
-
-The conversation also reinforced the need for transparent cost estimates. Reports should explain request volume, token consumption, provider pricing, and the expected quality of alternative models. Recommendations should be technically realistic rather than based only on lower prices.
-
-**Most surprising insight:** Understanding which service caused an increase in spending can be as important as knowing the total cost.
-
-**Potential product change:** Add clearer workload-level cost breakdowns and transparent calculation assumptions to Cost Pilot's reports.
+**Potential product change:** Show workload-level costs and the assumptions behind each estimate.
 
 ---
 

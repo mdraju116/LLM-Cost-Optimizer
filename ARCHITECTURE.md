@@ -10,6 +10,10 @@
 - **Email:** Nodemailer over Gmail SMTP. PDFKit renders the report attachment in memory.
 - **Hosting:** Vercel hosts the frontend and Express backend as separate projects.
 
+### Stack choice and trade-offs
+
+Next.js with React and TypeScript was chosen because the product needs a responsive public landing page, calculator, and shareable report routes with typed client/server boundaries. Tailwind and small reusable components keep the UI consistent without introducing a dashboard template. Express is a separate service so Gemini, SMTP, and database credentials never enter the browser bundle. PostgreSQL stores reports and leads separately. The trade-off is two deployments and a static pricing catalogue that must be checked and redeployed when prices change.
+
 The frontend calls the backend through `NEXT_PUBLIC_API_BASE_URL`. Provider credentials and database access remain in the backend environment. The backend enables CORS for `FRONTEND_ORIGIN`.
 
 ## System diagram
@@ -76,11 +80,16 @@ The frontend Vercel project sets `NEXT_PUBLIC_API_BASE_URL` to the deployed back
 
 The Express process has in-memory IP rate limiters. This is suitable for the current single-service MVP but is not shared across concurrent or separate instances. The frontend and backend should be redeployed after changing their corresponding Vercel environment variables.
 
+## Scaling toward 10,000 reports per day
+
+The current implementation is an MVP and has not been load-tested at this volume. First move IP limits and daily Gemini budget reservations from process memory to a shared transactional store, add database indexes and connection pooling, and load-test report reads/writes. Cache the versioned pricing catalogue at the edge, keep report reads stateless, and move PDF/email work to a durable queue with retries and idempotency. Add request tracing, latency and error dashboards, database saturation alerts, and explicit provider spend alarms. Keep intake bounded by request size, per-IP limits, a hard daily reservation cap, and a timeout; do not put the deterministic calculation behind Gemini. Validate capacity with staged load tests before claiming the target is supported.
+
 ## Operational boundaries and next steps
 
 - Manual workload entry works if Gemini is unavailable or disabled. Extraction failures return an error and the UI keeps the manual workflow available.
 - The Gemini route uses bounded description and output sizes and a daily budget reservation. The calculator never calls Gemini.
 - Gmail delivery depends on valid SMTP credentials and an available Gmail account. The report form distinguishes missing SMTP configuration from send failure.
 - Automated tests cover calculation and API validation, but the real Gemini request, Gmail delivery, PDF attachment in an inbox, and full browser flows are not all covered by CI.
+- The selected DeepSeek and Groq catalogues each contain two distinct public-priced model choices. No third model is priced or recommended for either provider; Groq contact-sales Llama entries are excluded.
 - Before release, redeploy the latest backend changes and smoke-test `/`, `/health`, `/api/v1`, intake, report creation/read, and report email delivery.
 - For higher traffic, move rate limits to a shared store, add durable email delivery, and monitor database saturation, provider latency, and Gemini spend.

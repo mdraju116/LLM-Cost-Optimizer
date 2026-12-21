@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Lint, type-check, and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            cost-pilot/package-lock.json
+            cost-pilot-backend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: cost-pilot
+        run: npm ci
+
+      - name: Lint frontend
+        working-directory: cost-pilot
+        run: npm run lint
+
+      - name: Type-check frontend
+        working-directory: cost-pilot
+        run: npx tsc --noEmit
+
+      - name: Build frontend
+        working-directory: cost-pilot
+        run: npm run build
+
+      - name: Install backend dependencies
+        working-directory: cost-pilot-backend
+        run: npm ci
+
+      - name: Type-check backend
+        working-directory: cost-pilot-backend
+        run: npm run typecheck
+
+      - name: Test backend
+        working-directory: cost-pilot-backend
+        run: npm test
+
+      - name: Build backend
+        working-directory: cost-pilot-backend
+        run: npm run build

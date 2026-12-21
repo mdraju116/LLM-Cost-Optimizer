@@ -34,7 +34,7 @@ The report-to-call-to-customer funnel must be instrumented by cohort. If high-sa
 
 At $12,000 monthly committed capacity per customer, annualised customer spend is $144,000. If Meterline records 15% gross margin as revenue-equivalent contribution, each customer contributes $21,600 per year. To produce $1M in annual gross profit would require about 47 active customers (47 × $21,600 = $1,015,200). If the target instead means $1M in gross merchandise/API spend ARR, only about seven customers at $12,000/month would exceed that run rate. These are different definitions and must not be conflated.
 
-For a credible 18-month plan, Meterline would need a repeatable pipeline, low churn, sufficient committed supply, clear utilisation and overage terms, and a sales process that can close several qualified customers per month. The free tool is a lead-generation channel, not the business model itself.
+For a credible 18-month plan, Meterline would need a repeatable pipeline, low churn, sufficient committed supply, clear utilisation and overage terms, and a sales process that can close several qualified customers per month. The free tool is a lead-generation channel, not the business model itself. The 47-customer target is for $1M of annualised Meterline revenue at the assumed 15% take rate; it is not $1M of customer API spend ARR. Seven customers would represent roughly $1M of customer API spend ARR, but only about $151,200 in annual Meterline revenue at that take rate.
 
 ## Validation needed
 
