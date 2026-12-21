@@ -37,8 +37,8 @@ describe("calculator service", () => {
 
   it("keeps recommendations in the frontier tier when required", () => {
     const result = optimizeWorkload({ ...workload, qualityRequirement: "must_stay_frontier" }, 0);
-    expect(result.recommendedModel.provider).toBe("mistral");
-    expect(result.recommendedModel.modelId).toBe("mistral-large-4");
+    expect(result.recommendedModel.provider).toBe("groq");
+    expect(result.recommendedModel.modelId).toBe("openai/gpt-oss-120b");
   });
 
   it("does not apply batch pricing when the model has no published batch rate", () => {

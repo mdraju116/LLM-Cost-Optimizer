@@ -3,10 +3,10 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { SectionIntro } from "./SectionIntro";
 
 const questions = [
-  { question: "Do I need to connect an API account?", answer: "No. The estimate is designed around workload details you provide. You can enter the numbers yourself or describe the workload in plain English when that intake is available." },
+  { question: "Do I need to connect an API account?", answer: "No. Enter workload details yourself or describe them in plain English with AI intake. The calculator uses your inputs and its dated model price catalogue; it does not read your provider account or billing history." },
   { question: "How accurate will the estimate be?", answer: "It depends on the request volumes, token counts, model prices, and assumptions supplied. It is an estimate, not a bill forecast: retries, tool calls, system overhead, and changing provider prices can affect actual spend." },
   { question: "Will the cheapest model always work?", answer: "No. Lower price does not prove equivalent quality. Recommendations should reflect the task and quality needs you set, then be checked against representative prompts before production use." },
-  { question: "Does the tool send my prompts to another model?", answer: "Plain-English intake may use a server-side language model to extract workload details. Cost calculations and savings estimates are intended to be deterministic. The live product should identify its extraction provider before sending text." },
+  { question: "Does the tool send my prompts to another model?", answer: "If you use AI intake, your workload description is sent to Google Gemini through the Cost Pilot backend to extract structured fields. Review and edit the extracted workloads before calculating. Cost calculations use the catalogue and your inputs; the intake model does not calculate savings." },
 ];
 
 export function FAQ() {
@@ -15,7 +15,7 @@ export function FAQ() {
       <div className="mx-auto grid max-w-[1180px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24 lg:px-10">
         <div>
           <SectionIntro eyebrow="Good questions" title="A little clarity before you start." description="Cost estimates are only useful when you understand what they include and what they leave out." />
-          <Link href="#calculator" className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold text-[#5d793d] transition-colors hover:text-[#293b23]">See the product preview <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href="/calculator" className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold text-[#5d793d] transition-colors hover:text-[#293b23]">Analyze spend <ArrowRight size={14} aria-hidden="true" /></Link>
         </div>
         <div className="divide-y divide-[#e7ece4] border-y border-[#e7ece4]">
           {questions.map((item) => (

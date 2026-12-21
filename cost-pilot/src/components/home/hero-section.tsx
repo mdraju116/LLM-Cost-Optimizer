@@ -23,8 +23,8 @@ export function HeroSection() {
           </div>
           <h1 className="max-w-130 text-[clamp(2.8rem,5.5vw,4.7rem)] leading-[0.99] tracking-[-0.075em] text-[#1b2920]">
             <span className="block text-[0.72em] leading-[1.04] font-medium tracking-[-0.055em]">Stop Overpaying</span>
-            <span className="mt-1 block text-[0.46em] leading-tight font-medium tracking-tight text-[#6a776e]">for every</span>
-            <span className="block whitespace-nowrap text-[1em] leading-[0.98] font-semibold tracking-[-0.075em] text-[#6c8c43]">LLM Request</span>
+            <span className="mt-1 block text-[0.46em] leading-tight font-medium tracking-tight text-[#6a776e]">for</span>
+            <span className="block whitespace-nowrap text-[1em] leading-[0.98] font-semibold tracking-[-0.075em] text-[#6c8c43]">LLM Usage</span>
           </h1>
           <p className="mt-7 max-w-117.5 text-[15px] leading-7 text-[#6a776e] sm:text-[16px]">
             Map your workloads, compare model costs, and uncover realistic savings from smarter routing, caching, and batch pricing.
@@ -34,7 +34,7 @@ export function HeroSection() {
               href="/calculator"
               className="h-12.5 rounded-full bg-[#1d2b22] px-6 text-[13px] font-semibold text-white shadow-[0_8px_20px_rgba(29,43,34,0.15)] hover:bg-[#314337]"
             >
-              Analyse my LLM spend <ArrowRight size={15} aria-hidden="true" />
+              Analyze spend <ArrowRight size={15} aria-hidden="true" />
             </Button>
             <Link href="#how-it-works" className="inline-flex h-11 items-center justify-center gap-2 px-4 text-[12px] font-semibold text-[#56655b] transition-colors hover:text-[#1d2b22]">
               See how it works <ArrowDown size={14} aria-hidden="true" />

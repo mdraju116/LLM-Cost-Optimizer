@@ -157,7 +157,7 @@ export function calculateCosts(input: CalculateRequest) {
       annualSavings: sum("annualSavings"),
       savingsPercent: baselineMonthly > 0 ? roundMoney(((baselineMonthly - optimizedMonthly) / baselineMonthly) * 100) : 0,
     },
-    pricingCheckedAt: "2026-12-20",
+    pricingCheckedAt: "2026-12-21",
   };
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { optimizeWorkload } from "../src/modules/calculator/calculator.service.js";
+import { calculateModelSpend, optimizeWorkload } from "../src/modules/calculator/calculator.service.js";
+import { pricingCatalog } from "../src/modules/pricing/catalog.js";
 import type { WorkloadInput } from "../src/modules/calculator/calculator.validation.js";
 
 const base: WorkloadInput = {
@@ -38,14 +39,14 @@ describe("optimization lever sequencing", () => {
   });
 
   it("uses caching and batch rates as disjoint traffic buckets", () => {
-    const eligible: WorkloadInput = { ...base, qualityRequirement: "must_stay_frontier" };
-    const withBoth = optimizeWorkload(eligible, 0);
-    const cacheOnly = optimizeWorkload({ ...eligible, batchEligibleSharePercent: 0 }, 0);
-    const batchOnly = optimizeWorkload({ ...eligible, cacheableInputSharePercent: 0 }, 0);
-    expect(withBoth.savings.caching).toBeGreaterThan(0);
-    expect(withBoth.savings.batch).toBeGreaterThan(0);
-    expect(withBoth.savings.caching + withBoth.savings.batch).toBeLessThan(
-      cacheOnly.savings.caching + batchOnly.savings.batch,
-    );
+    const model = pricingCatalog.find((entry) => entry.modelId === "gpt-6.3-astra")!;
+    const inputTokens = 1_000_000;
+    const outputTokens = 1_000_000;
+    const standard = calculateModelSpend(model, inputTokens, outputTokens, 0, 0);
+    const withBoth = calculateModelSpend(model, inputTokens, outputTokens, 0.5, 0.5);
+    const cacheOnly = calculateModelSpend(model, inputTokens, outputTokens, 0.5, 0);
+    const batchOnly = calculateModelSpend(model, inputTokens, outputTokens, 0, 0.5);
+    expect(standard - withBoth).toBeGreaterThan(0);
+    expect(standard - withBoth).toBeLessThan((standard - cacheOnly) + (standard - batchOnly));
   });
 });

@@ -91,7 +91,7 @@ export function CalculatorForm() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-[16px] font-semibold tracking-[-0.03em] text-[#25342a]">Your workloads</h2>
-            <p className="mt-1 text-[12px] text-[#829087]">Live provider pricing and calculations. Add each workload you want to compare.</p>
+            <p className="mt-1 text-[12px] text-[#829087]">Dated provider price catalogue and workload estimates. Add each workload you want to compare.</p>
           </div>
           <div className="flex items-center gap-2">
             <button type="button" disabled={busy !== null} onClick={resetCalculator} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#dfe6dc] bg-white px-3.5 text-[11px] font-semibold text-[#6b786e] transition hover:bg-[#f6f8f4] hover:text-[#344138] disabled:opacity-50"><RotateCcw size={12} /> Reset</button>

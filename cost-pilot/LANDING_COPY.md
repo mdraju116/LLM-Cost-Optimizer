@@ -6,11 +6,11 @@ Copy reference for the deployed Cost Pilot frontend. Keep product claims aligned
 
 **Headline:**
 
-Stop Overpaying for every LLM Request
+Stop Overpaying for LLM Usage
 
 **Subheadline:** Map your workloads, compare model costs, and uncover realistic savings from smarter routing, caching, and batch pricing.
 
-**Primary CTA:** Analyse my LLM spend
+**Primary CTA:** Analyze spend
 
 **Supporting CTA:** See how it works
 

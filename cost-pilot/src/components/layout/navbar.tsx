@@ -42,7 +42,7 @@ export function Navbar() {
         {links.map((link) => <Link key={link.href} href={link.href} aria-current={isActive(link.route) ? "page" : undefined} className={linkClass(isActive(link.route))}>{link.label}</Link>)}
       </nav>
       <div className="flex items-center gap-2">
-        <Button href="/calculator" className="h-10 rounded-full bg-[#1d2b22] px-4 text-[12px] font-semibold text-white shadow-sm hover:bg-[#314337] sm:px-5">Get started <ArrowRight size={14} aria-hidden="true" /></Button>
+        <Button href="/calculator" className="h-10 rounded-full bg-[#1d2b22] px-4 text-[12px] font-semibold text-white shadow-sm hover:bg-[#314337] sm:px-5">Analyze spend <ArrowRight size={14} aria-hidden="true" /></Button>
         <button type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className="grid size-10 place-items-center rounded-full border border-[#e2e9df] text-[#344138] md:hidden">{menuOpen ? <X size={18} /> : <Menu size={18} />}</button>
       </div>
     </div>
